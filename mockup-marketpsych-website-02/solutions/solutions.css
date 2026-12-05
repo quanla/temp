@@ -1,0 +1,112 @@
+/* Six workflow tiles on a ruled grid. A tile inverts to ink on hover. */
+.sol-h5c {
+  padding-block: var(--sec-y);
+
+  > .wrap > .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 2px solid var(--ink);
+    border-left: 2px solid var(--ink);
+
+    > li {
+      display: grid;
+      border-right: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+
+      > .tile {
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+        gap: 12px;
+        min-height: 330px;
+        padding: 22px 24px 24px;
+        transition: background-color .25s, color .25s;
+
+        > .top {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 12px;
+
+          > b {
+            font: 500 12px var(--mono);
+            color: var(--cobalt);
+          }
+        }
+
+        > h3 {
+          margin-top: 26px;
+          font-stretch: 62%;
+          font-weight: 800;
+          font-size: clamp(32px, 3.3vw, 46px);
+          line-height: .94;
+          text-transform: uppercase;
+          text-wrap: balance;
+        }
+
+        > p {
+          max-width: 36ch;
+          font-size: 15.5px;
+          line-height: 1.45;
+          color: var(--mute);
+        }
+
+        > .go {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-stretch: 112%;
+          font-weight: 700;
+          font-size: 12px;
+          letter-spacing: .1em;
+          text-transform: uppercase;
+
+          > .ico { transition: translate .25s var(--ease); }
+        }
+
+        &:hover,
+        &:focus-visible {
+          background: var(--ink);
+          color: #fff;
+
+          > p { color: var(--mute-ink); }
+          > .top > b,
+          > .go { color: var(--gold); }
+          > .go > .ico { translate: 5px 0; }
+        }
+        &:focus-visible { outline-offset: -5px; }
+      }
+    }
+  }
+
+  > .wrap > .more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 40px;
+    padding-top: 24px;
+
+    > p {
+      max-width: 74ch;
+      font-size: 15px;
+      color: var(--mute);
+
+      > b {
+        font-weight: 700;
+        color: var(--ink);
+      }
+    }
+  }
+
+  @media (max-width: 1000px) {
+    > .wrap > .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 640px) {
+    > .wrap > .tiles {
+      grid-template-columns: minmax(0, 1fr);
+
+      > li > .tile { min-height: 0; }
+    }
+  }
+}

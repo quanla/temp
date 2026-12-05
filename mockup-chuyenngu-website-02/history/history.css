@@ -1,0 +1,166 @@
+.history-page-n2v {
+  padding-top: clamp(36px, 5vw, 72px);
+
+  /* ---------- Người đứng đầu ---------- */
+  > .leads {
+    > ol {
+      display: flex;
+      gap: 4px;
+      margin-top: 20px;
+      overflow: hidden;
+      border-radius: var(--r-lg);
+
+      /* Mỗi nhiệm kỳ có một bề rộng nền đủ đọc; phần còn lại chia theo số năm (flex-grow đặt trong JS). */
+      > li {
+        display: grid;
+        flex: 1 1 116px;
+        align-content: space-between;
+        gap: 22px;
+        min-width: 0;
+        padding: 18px 16px;
+        background: var(--card);
+
+        > .years { font: 500 11.500px/1 var(--mono); color: var(--orange-600); white-space: nowrap; }
+        > b { font: 700 15.500px/1.25 var(--display); letter-spacing: -.01em; }
+        > .role { font-size: 12.500px; color: var(--ink-2); }
+
+        &:nth-child(even) { background: var(--sky-100); }
+
+        &:last-child {
+          background: var(--navy-900);
+          color: #fff;
+
+          > .years { color: var(--gold); }
+          > .role { color: var(--on-dark-2); }
+        }
+      }
+
+      @media (max-width: 1080px) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        > li { gap: 8px; }
+      }
+    }
+  }
+
+  /* ---------- Bộ lọc ---------- */
+  > .controls {
+    position: sticky;
+    top: 86px;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    margin-top: clamp(36px, 5vw, 64px);
+    padding: 10px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, .86);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+
+    > .kinds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    > .jump {
+      display: flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--paper);
+
+      > button {
+        height: 30px;
+        padding: 0 11px;
+        border-radius: 999px;
+        color: var(--ink-2);
+        font: 500 12px/1 var(--mono);
+        transition: background .2s, color .2s;
+
+        &:hover { background: var(--navy-900); color: #fff; }
+      }
+    }
+
+    @media (max-width: 899px) {
+      top: 76px;
+
+      > .kinds {
+        flex-wrap: nowrap;
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      > .jump { display: none; }
+    }
+  }
+
+  /* ---------- Dòng thời gian ---------- */
+  > .years {
+    margin-top: clamp(20px, 3vw, 40px);
+
+    > .year {
+      display: grid;
+      grid-template-columns: clamp(120px, 22vw, 300px) minmax(0, 1fr);
+      gap: 0 clamp(16px, 3vw, 48px);
+      padding: clamp(18px, 2.400vw, 30px) 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 168px;
+
+      > h2 {
+        position: sticky;
+        top: 168px;
+        align-self: start;
+        color: var(--blue);
+        font: 800 clamp(48px, 8.500vw, 124px)/.9 var(--display);
+        letter-spacing: -.055em;
+      }
+
+      > ul {
+        display: grid;
+        gap: 10px;
+
+        > li {
+          --tone: var(--blue);
+          display: grid;
+          grid-template-columns: 110px minmax(0, 1fr);
+          gap: 6px 18px;
+          padding: 16px 18px 17px;
+          border-left: 4px solid var(--tone);
+          border-radius: 4px var(--r-md) var(--r-md) 4px;
+          background: var(--card);
+
+          &.is-lead { --tone: var(--navy-900); }
+          &.is-prog { --tone: var(--sky); }
+          &.is-place { --tone: var(--ink-3); }
+          &.is-award { --tone: var(--orange); }
+          &.is-event { --tone: var(--gold); }
+
+          > .when { grid-row: 1 / span 2; padding-top: 2px; font: 500 12px/1.4 var(--mono); color: var(--ink-2); }
+          > .kind { font: 500 10.500px/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+          > p { max-width: 74ch; font-size: 15.500px; line-height: 1.6; }
+
+          @media (max-width: 640px) {
+            grid-template-columns: minmax(0, 1fr);
+
+            > .when { grid-row: auto; }
+          }
+        }
+      }
+
+      @media (max-width: 760px) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+
+        > h2 { position: static; }
+      }
+    }
+  }
+
+  > .none { padding: 48px 0; color: var(--ink-2); text-align: center; }
+}

@@ -1,0 +1,143 @@
+/* News: one ink lead card with a chart sketch, then a ruled list. */
+.news-d7f {
+  padding-block: var(--sec-y);
+
+  > .wrap > .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    gap: 40px clamp(28px, 5vw, 72px);
+  }
+
+  time {
+    font: 500 11.5px/1.4 var(--mono);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-stretch: 112%;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+
+    > .ico { transition: translate .25s var(--ease); }
+  }
+  a:hover > .go > .ico { translate: 5px 0; }
+
+  > .wrap > .grid > .lead {
+    display: grid;
+    gap: 16px;
+    padding: clamp(18px, 2.4vw, 28px);
+
+    > .sketch {
+      display: grid;
+      gap: 8px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule-ink);
+
+      > svg {
+        width: 100%;
+        height: clamp(130px, 15vw, 190px);
+        fill: none;
+        stroke-width: 1.8;
+        overflow: visible;
+
+        > polyline { vector-effect: non-scaling-stroke; }
+        > .price { stroke: #fff; }
+        > .sent { stroke: var(--sky); }
+        > rect { fill: var(--gold); }
+      }
+
+      > figcaption {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        font: 400 10.5px/1.35 var(--mono);
+        color: var(--mute-ink);
+
+        > span {
+          padding-left: 8px;
+          border-left: 2px solid #fff;
+        }
+        > span:nth-child(2) { border-color: var(--gold); }
+        > span:nth-child(3) { border-color: var(--sky); }
+      }
+    }
+
+    > .meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--mute-ink);
+
+      > b {
+        padding: 2px 8px;
+        background: var(--gold);
+        font-stretch: 112%;
+        font-weight: 700;
+        font-size: 10.5px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+    }
+
+    > h3 {
+      font-stretch: 62%;
+      font-weight: 800;
+      font-size: clamp(36px, 4.4vw, 62px);
+      line-height: .92;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    > p {
+      max-width: 62ch;
+      font-size: 16px;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, .8);
+    }
+
+    > .go { color: var(--gold); }
+  }
+
+  > .wrap > .grid > .list > li {
+    border-top: 2px solid var(--ink);
+
+    &:last-child { border-bottom: 2px solid var(--ink); }
+
+    > a {
+      display: grid;
+      gap: 8px;
+      padding: 16px 0 22px;
+
+      > time { color: var(--mute); }
+
+      > h3 {
+        font-stretch: 75%;
+        font-weight: 700;
+        font-size: clamp(22px, 2vw, 27px);
+        line-height: 1.08;
+        text-wrap: balance;
+        transition: color .2s;
+      }
+
+      > p {
+        font-size: 15px;
+        line-height: 1.46;
+        color: var(--mute);
+      }
+
+      &:hover > h3 { color: var(--cobalt); }
+    }
+  }
+
+  @media (max-width: 900px) {
+    > .wrap > .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+}

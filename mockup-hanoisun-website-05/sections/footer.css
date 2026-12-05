@@ -1,0 +1,111 @@
+/* Footer with a giant outlined wordmark that fills with sunlight under the pointer. */
+.foot-z2c {
+  position: relative;
+  padding-top: clamp(60px, 8vw, 100px);
+  background: var(--navy-950);
+  color: rgb(255 255 255 / .75);
+  overflow: hidden;
+
+  > .top {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: 40px;
+
+    > .who {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+
+      > img { width: 110px; height: auto; }
+      > p > b { display: block; color: var(--white); font-size: 16px; }
+      > p > span { font-size: 13px; opacity: .7; }
+      > .addr { display: flex; gap: 8px; font-size: 14px; max-width: 40ch; }
+      > .addr > .i { flex: none; margin-top: 4px; color: var(--sun); }
+
+      > .reach {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+
+        > a {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 14px;
+          font-weight: 600;
+          text-decoration: none;
+          color: var(--white);
+
+          > .i { color: var(--sun); }
+          &:hover { color: var(--sun-300); }
+        }
+      }
+    }
+
+    > nav {
+      > h3 { font: 700 12px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--sun); }
+
+      > ul {
+        display: grid;
+        gap: 10px;
+        margin-top: 18px;
+
+        > li > a {
+          font-size: 15px;
+          text-decoration: none;
+          transition: color .2s;
+
+          &:hover { color: var(--white); }
+        }
+      }
+    }
+  }
+
+  > .mark {
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    margin-top: clamp(40px, 6vw, 80px);
+    text-align: center;
+    line-height: .78;
+    user-select: none;
+
+    > span {
+      display: block;
+      font: 800 clamp(90px, 26vw, 420px)/.85 var(--font-display);
+      letter-spacing: -.06em;
+      color: transparent;
+      background:
+        radial-gradient(420px circle at var(--mx) var(--my), #ffe2a8, var(--sun) 30%, transparent 65%),
+        linear-gradient(rgb(130 204 243 / .07), rgb(130 204 243 / .07));
+      -webkit-background-clip: text;
+      background-clip: text;
+      transform: translateY(14%);
+    }
+  }
+
+  > .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding-block: 22px;
+    border-top: 1px solid var(--line-dark);
+    font-size: 13px;
+    color: rgb(255 255 255 / .55);
+
+    > p > a { color: var(--sun-300); }
+  }
+}
+
+@media (max-width: 900px) {
+  .foot-z2c > .top {
+    grid-template-columns: 1fr 1fr;
+
+    > .who { grid-column: 1 / -1; }
+  }
+}
+
+@media (max-width: 760px) {
+  .foot-z2c { padding-bottom: 80px; }
+}

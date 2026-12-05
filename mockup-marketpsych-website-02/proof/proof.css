@@ -1,0 +1,158 @@
+/* Partners and clients. Names are set as type; no logo files are used. */
+.proof-m3w {
+  padding-block: var(--sec-y);
+
+  > .wrap > .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px clamp(32px, 6vw, 96px);
+
+    > .partners {
+      > .label { color: var(--mute); }
+
+      > .lead {
+        margin: 14px 0 10px;
+        font-stretch: 62%;
+        font-weight: 800;
+        font-size: clamp(110px, 16vw, 232px);
+        line-height: .78;
+      }
+
+      > .brands {
+        margin-top: 12px;
+        border-top: 2px solid var(--ink);
+
+        > li {
+          padding: 10px 0;
+          border-bottom: 1px solid var(--rule);
+          font-stretch: 75%;
+          font-weight: 700;
+          font-size: clamp(28px, 3.4vw, 44px);
+          line-height: 1.05;
+        }
+      }
+
+      > .video {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 24px;
+        padding-bottom: 4px;
+        border-bottom: 2px solid var(--ink);
+        font-stretch: 112%;
+        font-weight: 700;
+        font-size: 12.5px;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        transition: color .2s, border-color .2s;
+
+        &:hover {
+          border-color: var(--cobalt);
+          color: var(--cobalt);
+        }
+      }
+    }
+
+    > .clients {
+      > .label { color: var(--mute); }
+
+      > .count {
+        display: flex;
+        align-items: flex-end;
+        gap: 16px;
+        margin: 14px 0 22px;
+
+        > b {
+          font-stretch: 62%;
+          font-weight: 800;
+          font-size: clamp(110px, 16vw, 232px);
+          line-height: .78;
+          color: var(--cobalt);
+        }
+
+        > span {
+          padding-bottom: .12em;
+          font-stretch: 75%;
+          font-weight: 700;
+          font-size: clamp(24px, 3vw, 40px);
+          line-height: 1;
+          text-transform: uppercase;
+        }
+      }
+
+      > .kinds {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        > li {
+          padding: 8px 14px;
+          border: 1.5px solid var(--ink);
+          background: var(--paper);
+          font-weight: 600;
+          font-size: 15px;
+          line-height: 1.3;
+        }
+      }
+
+      > .also {
+        max-width: 48ch;
+        margin-top: 22px;
+        padding-top: 16px;
+        border-top: 1px solid var(--rule);
+        color: var(--mute);
+
+        > b {
+          font-weight: 700;
+          color: var(--ink);
+        }
+      }
+    }
+  }
+
+  > .wrap > .voices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px clamp(32px, 6vw, 96px);
+    margin-top: clamp(48px, 7vw, 96px);
+
+    > .voice {
+      display: grid;
+      align-content: start;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 2px solid var(--ink);
+
+      > .label { color: var(--cobalt); }
+
+      > .text {
+        font-weight: 500;
+        font-size: clamp(18px, 1.55vw, 22px);
+        line-height: 1.4;
+      }
+
+      > figcaption {
+        display: grid;
+        gap: 2px;
+
+        > b { font-weight: 800; }
+
+        > span {
+          font-size: 14.5px;
+          color: var(--mute);
+        }
+      }
+    }
+  }
+
+  > .wrap > .fine {
+    margin-top: 24px;
+    font: 400 11px/1.5 var(--mono);
+    color: var(--mute);
+  }
+
+  @media (max-width: 860px) {
+    > .wrap > .grid,
+    > .wrap > .voices { grid-template-columns: minmax(0, 1fr); }
+  }
+}

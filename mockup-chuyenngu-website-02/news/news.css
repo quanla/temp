@@ -1,0 +1,101 @@
+.news-page-g9h {
+  padding-top: clamp(24px, 3vw, 40px);
+
+  /* Một hàng duy nhất để thanh dính không che bài: các mục cuộn ngang, ô tìm đứng yên bên phải. */
+  > .tools {
+    position: sticky;
+    top: 86px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 10px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, .88);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+
+    > .cats {
+      display: flex;
+      flex: 1 1 0;
+      gap: 6px;
+      min-width: 0;
+      /* Chừa chỗ cho viền focus và cho hai đoạn mờ dần ở hai mép. */
+      margin: -4px 0 -4px -10px;
+      padding: 4px 36px 4px 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 40px), transparent);
+
+      > .chip { flex: none; }
+    }
+
+    > .find {
+      display: flex;
+      flex: 0 0 clamp(200px, 21vw, 280px);
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--paper);
+      box-shadow: inset 0 0 0 1px var(--line);
+      color: var(--ink-3);
+
+      &:focus-within { box-shadow: inset 0 0 0 1.500px var(--blue); }
+
+      > input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: none;
+        color: var(--ink);
+        font-size: 14.500px;
+      }
+    }
+
+    @media (max-width: 899px) {
+      top: 76px;
+      flex-wrap: wrap;
+
+      > .cats { flex-basis: 100%; }
+      > .find { flex: 1 1 100%; }
+    }
+  }
+
+  > .results {
+    display: grid;
+    justify-items: center;
+    gap: clamp(24px, 3vw, 40px);
+    margin-top: clamp(24px, 3vw, 40px);
+
+    > .count {
+      justify-self: start;
+      font-size: 14.500px;
+      color: var(--ink-2);
+
+      > b { color: var(--ink); }
+    }
+
+    > .none { padding: 64px 0; color: var(--ink-2); text-align: center; }
+
+    > .lead {
+      width: 100%;
+
+      > .post-card-v8n { min-height: clamp(340px, 34vw, 480px); }
+    }
+
+    > .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(28px, 3.500vw, 48px) clamp(18px, 2.400vw, 32px);
+      width: 100%;
+
+      @media (max-width: 899px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      @media (max-width: 560px) { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    > .btn > .icon { transform: none; }
+  }
+}

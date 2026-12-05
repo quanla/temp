@@ -1,0 +1,255 @@
+/* Trang Tuyển sinh: lớp 10 THPT và lớp bồi dưỡng kiến thức. */
+
+.admit-w3k {
+  /* ---------- lớp 10: hành trình ---------- */
+  > .pane > .journey > .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 348px;
+    align-items: start;
+    gap: clamp(28px, 5vw, 72px);
+  }
+  > .pane > .journey > .layout > .main {
+    > .progress {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      margin-top: 16px;
+      color: var(--ink-2);
+      font-size: 14.5px;
+    }
+    > .progress > .meter {
+      width: 180px;
+      height: 6px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--flame) calc(var(--p) * 100%), var(--line) 0);
+    }
+    > .progress b { color: var(--navy-900); }
+
+    > .steps { margin-top: clamp(24px, 3.4vw, 40px); }
+    > .steps > li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: clamp(14px, 2.2vw, 26px);
+      padding-bottom: 30px;
+    }
+    /* Đường nối giữa các mốc. */
+    > .steps > li:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 64px;
+      bottom: 0;
+      left: 31px;
+      width: 2px;
+      background: var(--navy-900);
+    }
+    > .steps > li[data-state="next"]::before,
+    > .steps > li:nth-last-child(2)::before { background: repeating-linear-gradient(var(--line) 0 6px, transparent 6px 12px); }
+    > .steps > li > .date {
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      width: 64px;
+      height: 64px;
+      border-radius: var(--r-md);
+      background: var(--navy-900);
+      color: #fff;
+      line-height: 1;
+    }
+    > .steps > li > .date > b { font: 600 25px/1 var(--serif); }
+    > .steps > li > .date > i {
+      margin-top: 5px;
+      color: var(--gold);
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    > .steps > li[data-state="next"] > .date { background: var(--flame); color: var(--navy-950); }
+    > .steps > li[data-state="next"] > .date > i { color: var(--navy-950); }
+    > .steps > li[data-state="wait"] > .date {
+      border: 2px dashed var(--line);
+      background: none;
+      color: var(--ink-3);
+    }
+    > .steps > li[data-state="wait"] > .date > b { font-size: 18px; }
+    > .steps > li[data-state="wait"] { padding-bottom: 0; color: var(--ink-3); }
+    > .steps > li > .body { display: grid; gap: 6px; align-content: start; padding-top: 4px; }
+    > .steps > li > .body > p { max-width: 60ch; color: var(--ink-2); font-size: 15.5px; }
+    > .steps > li[data-state="wait"] > .body > p { color: var(--ink-3); }
+    > .steps > li > .body > .more { margin-top: 2px; font-size: 14.5px; }
+  }
+
+  > .pane > .journey > .layout > .side {
+    position: sticky;
+    top: calc(var(--bar-h) + 76px);
+    display: grid;
+    gap: 14px;
+
+    > .card { padding: 20px 22px 22px; }
+    > .card > h3 {
+      margin-bottom: 12px;
+      color: var(--ink-3);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    > .facts > p { color: var(--ink-2); font-size: 14.5px; }
+    > .facts > dl {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    > .facts > dl > div { display: flex; flex-direction: column; gap: 4px; }
+    > .facts > dl > div > dd { color: var(--blue); font: 600 30px/1 var(--serif); }
+    > .facts > dl > div > dt { color: var(--ink-2); font-size: 12.5px; line-height: 1.35; }
+    > .card > .chips { gap: 6px; }
+    > .card > .chips > .chip { min-height: 34px; padding: 0 13px; }
+    > .card > .years > li + li { border-top: 1px solid var(--line-soft); }
+    > .card > .years > li > a {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      font-size: 14.5px;
+    }
+    > .card > .years > li > a > b { color: var(--navy-900); font: 600 19px/1 var(--serif); }
+    > .card > .years > li > a > .icon { color: var(--ink-3); }
+    > .card > .years > li > a:hover { color: var(--blue); }
+
+    > .prep {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      border-color: transparent;
+      background: var(--navy-900);
+      color: #fff;
+      transition: background .2s;
+    }
+    > .prep:hover { background: var(--blue); }
+    > .prep > .glyph {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .12);
+      color: var(--gold);
+    }
+    > .prep > span:not(.glyph) { display: grid; gap: 2px; }
+    > .prep > span > b { font-weight: 600; }
+    > .prep > span > small { color: rgba(255, 255, 255, .74); font-size: 13px; }
+  }
+
+  > .pane > .stories > .wrap > .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 24px);
+  }
+
+  /* ---------- lớp bồi dưỡng kiến thức ---------- */
+  > .pane > .tracks > .wrap > .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 24px clamp(24px, 5vw, 72px);
+
+    > div > p:last-child { max-width: 58ch; margin-top: 12px; color: var(--ink-2); }
+    > .hotline {
+      display: grid;
+      gap: 6px;
+      padding: 18px 24px 20px;
+      border-radius: var(--r-lg);
+      background: var(--navy-900);
+      color: #fff;
+    }
+    > .hotline > span {
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    > .hotline > a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 600 clamp(22px, 2.4vw, 28px) / 1.2 var(--serif);
+    }
+    > .hotline > a > .icon { color: var(--azure); font-size: 17px; }
+    > .hotline > a:hover { color: var(--gold); }
+  }
+  > .pane > .tracks > .wrap > .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 24px);
+    margin-top: clamp(24px, 3.6vw, 44px);
+
+    > .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: clamp(20px, 2.4vw, 28px);
+    }
+    > .card > .no { color: var(--flame); font: 600 15px/1 var(--serif); letter-spacing: .08em; }
+    > .card > .h3 { font-size: clamp(20px, 1.9vw, 24px); }
+    > .card > .who {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 8px;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    > .card > .who > .icon { margin-top: 2px; }
+    > .card > .text { flex: 1; color: var(--ink-2); font-size: 15px; }
+    > .card > .chips { gap: 6px; margin-top: 6px; }
+    > .card > .chips > .chip {
+      min-height: 30px;
+      padding: 0 11px;
+      border: 0;
+      background: var(--paper);
+      font-size: 13px;
+    }
+  }
+
+  > .pane > .openings > .wrap > .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: start;
+    gap: clamp(20px, 3.4vw, 48px);
+
+    > .latest {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(12px, 1.6vw, 20px);
+    }
+    > .list > .post-row-k2m:first-child { padding-top: 0; }
+  }
+
+  @media (max-width: 1000px) {
+    > .pane > .journey > .layout { grid-template-columns: minmax(0, 1fr); }
+    > .pane > .journey > .layout > .side { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    > .pane > .tracks > .wrap > .grid { grid-template-columns: minmax(0, 1fr); }
+    > .pane > .openings > .wrap > .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 680px) {
+    > .pane > .journey > .layout > .side { grid-template-columns: minmax(0, 1fr); }
+    > .pane > .journey > .layout > .main > .steps > li { grid-template-columns: 52px minmax(0, 1fr); }
+    > .pane > .journey > .layout > .main > .steps > li > .date { width: 52px; height: 52px; }
+    > .pane > .journey > .layout > .main > .steps > li > .date > b { font-size: 20px; }
+    > .pane > .journey > .layout > .main > .steps > li[data-state="wait"] > .date > b { font-size: 15px; }
+    > .pane > .journey > .layout > .main > .steps > li:not(:last-child)::before { top: 52px; left: 25px; }
+    > .pane > .stories > .wrap > .grid { grid-template-columns: minmax(0, 1fr); }
+    > .pane > .tracks > .wrap > .top { grid-template-columns: minmax(0, 1fr); }
+    > .pane > .openings > .wrap > .grid > .latest { grid-template-columns: minmax(0, 1fr); }
+  }
+}

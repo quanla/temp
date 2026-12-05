@@ -1,0 +1,107 @@
+/* Hộp tìm kiếm toàn trang. */
+
+.search-box-c9v {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding: clamp(12px, 9vh, 96px) 12px 12px;
+
+  > .scrim { position: absolute; inset: 0; background: rgba(6, 28, 46, .6); backdrop-filter: blur(4px); }
+
+  > .panel {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    width: min(680px, 100%);
+    max-height: min(680px, 100%);
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    background: var(--paper);
+    box-shadow: 0 40px 90px -30px rgba(6, 28, 46, .8);
+    animation: search-in-c9v .25s var(--ease);
+
+    > .field {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 18px 6px 22px;
+      border-bottom: 1px solid var(--line);
+      background: var(--card);
+
+      > .ico { color: var(--sun-deep); }
+      > input {
+        flex: 1;
+        min-width: 0;
+        height: 56px;
+        border: 0;
+        background: none;
+        font-size: 18px;
+        outline: none;
+        &::placeholder { color: var(--ink-3); }
+        &::-webkit-search-cancel-button { display: none; }
+      }
+      > kbd {
+        padding: 3px 8px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        color: var(--ink-3);
+        font: 500 11px var(--mono);
+      }
+    }
+
+    > .out { overflow: auto; padding: 8px 12px 14px; }
+
+    > .out > section > h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 12px 6px;
+      color: var(--ink-3);
+      font: 700 11px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      > small { color: var(--sun-ink); font-size: 11px; }
+    }
+    > .out > section > ul > li > a {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      column-gap: 12px;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: var(--r-sm);
+
+      &:hover,
+      &:focus-visible { background: var(--sky-soft); outline: none; }
+      > .ic {
+        display: grid;
+        grid-row: span 2;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--card);
+        color: var(--sky-deep);
+        > .ico { width: 17px; height: 17px; }
+      }
+      > b { overflow: hidden; font-size: 14.5px; font-weight: 600; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+      > span:last-child { overflow: hidden; color: var(--ink-3); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
+    }
+
+    > .out > .none { padding: 36px 16px; color: var(--ink-2); text-align: center; }
+
+    > .out > .hints {
+      display: grid;
+      gap: 12px;
+      padding: 18px 12px 10px;
+      > p { color: var(--ink-3); font: 700 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+      > div { display: flex; flex-wrap: wrap; gap: 8px; }
+    }
+  }
+}
+
+@keyframes search-in-c9v {
+  from { transform: translateY(-14px) scale(.98); opacity: 0; }
+}

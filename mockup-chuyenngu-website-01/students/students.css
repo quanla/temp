@@ -1,0 +1,213 @@
+/* Trang Góc học sinh. */
+
+.students-p9d {
+  /* ---------- việc hay làm ---------- */
+  > .todo > .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: start;
+    gap: clamp(24px, 4vw, 60px);
+  }
+  > .todo > .layout > .tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 18px);
+
+    > .tile {
+      position: relative;
+      display: grid;
+      align-content: start;
+      gap: 4px;
+      min-height: 168px;
+      padding: 22px 22px 24px;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-lg);
+      background: var(--white);
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s;
+    }
+    > .tile > .glyph {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      background: var(--paper-2);
+      color: var(--blue);
+      font-size: 18px;
+      transition: background .2s, color .2s;
+    }
+    > .tile > b { font: 600 clamp(18px, 1.7vw, 21px) / 1.25 var(--serif); }
+    > .tile > small { color: var(--ink-2); font-size: 14px; }
+    > .tile > .go {
+      position: absolute;
+      top: 24px;
+      right: 22px;
+      color: var(--ink-3);
+      transition: transform .25s var(--ease), color .2s;
+    }
+    > .tile:hover { border-color: var(--line); box-shadow: var(--lift); transform: translateY(-3px); }
+    > .tile:hover > .glyph { background: var(--navy-900); color: var(--gold); }
+    > .tile:hover > .go { color: var(--blue); transform: translateX(3px); }
+    > .tile:first-child {
+      border-color: transparent;
+      background:
+        radial-gradient(90% 90% at 100% 0%, rgba(0, 159, 227, .45), transparent 60%),
+        var(--navy-900);
+      color: #fff;
+    }
+    > .tile:first-child > .glyph { background: rgba(255, 255, 255, .12); color: var(--gold); }
+    > .tile:first-child > small { color: rgba(255, 255, 255, .78); }
+    > .tile:first-child > .go,
+    > .tile:first-child:hover > .go { color: var(--gold); }
+  }
+  > .todo > .layout > .notices {
+    > .head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--navy-900);
+    }
+    > .post-row-k2m { padding-block: 14px; }
+  }
+
+  /* ---------- thời khóa biểu ---------- */
+  > .tkb > .wrap > .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: clamp(20px, 3.4vw, 48px);
+  }
+  > .tkb > .wrap > .layout > .latest {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    overflow: hidden;
+    padding: clamp(22px, 3vw, 36px);
+    border-radius: var(--r-lg);
+    background: linear-gradient(150deg, var(--navy-800), var(--navy-950));
+    color: #fff;
+    isolation: isolate;
+
+    &::before {
+      content: "";
+      position: absolute;
+      right: -230px;
+      bottom: -230px;
+      z-index: -1;
+      width: 460px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--rings);
+    }
+    > .label {
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    > .h3 { font-size: clamp(22px, 2.3vw, 29px); }
+    > .when {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      color: rgba(255, 255, 255, .78);
+      font-size: 14.5px;
+    }
+  }
+  > .tkb > .wrap > .layout > .archive {
+    display: grid;
+    gap: 18px;
+
+    > .year {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      gap: 0 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    > .year:first-child { padding-top: 0; border-top: 0; }
+    > .year > h3 { padding-top: 7px; color: var(--blue); font: 600 16px/1.2 var(--serif); }
+    > .year > ul > li > a {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 12px;
+      padding: 7px 0;
+      font-size: 14.5px;
+    }
+    > .year > ul > li > a > time { color: var(--ink-3); }
+    > .year > ul > li > a:hover > span { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  }
+
+  /* ---------- biểu mẫu, văn bản ---------- */
+  > .docs > .wrap > .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+
+    > .field { flex: 1 1 280px; max-width: 400px; }
+  }
+  > .docs > .wrap > .files {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px clamp(14px, 2vw, 24px);
+    margin-top: 22px;
+
+    > .empty { grid-column: 1 / -1; }
+    > .file {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px 12px 12px;
+      border: 1px solid var(--line-soft);
+      border-radius: var(--r-md);
+      background: var(--white);
+      transition: border-color .2s, box-shadow .3s var(--ease);
+    }
+    > .file > .kind {
+      display: grid;
+      place-items: center;
+      height: 52px;
+      border-radius: var(--r-sm);
+      background: var(--sky-soft);
+      color: #075f8c;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    > .file[data-kind="PDF"] > .kind { background: #fdebd2; color: #9a3d06; }
+    > .file > .name { display: grid; gap: 2px; min-width: 0; }
+    > .file > .name > b { overflow: hidden; font-size: 15px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+    > .file > .name > small { color: var(--ink-3); font-size: 12.5px; }
+    > .file > .icon { color: var(--ink-3); transition: color .2s, transform .25s var(--ease); }
+    > .file:hover { border-color: var(--azure); box-shadow: var(--lift); }
+    > .file:hover > .icon { color: var(--blue); transform: translateY(2px); }
+  }
+
+  /* ---------- sức khỏe học đường ---------- */
+  > .health > .wrap > .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 24px);
+  }
+
+  @media (max-width: 960px) {
+    > .todo > .layout { grid-template-columns: minmax(0, 1fr); }
+    > .tkb > .wrap > .layout { grid-template-columns: minmax(0, 1fr); }
+    > .health > .wrap > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    > .todo > .layout > .tiles > .tile { min-height: 0; padding: 18px 16px 20px; }
+    > .todo > .layout > .tiles > .tile > .go { top: 18px; right: 14px; }
+    > .tkb > .wrap > .layout > .archive > .year { grid-template-columns: minmax(0, 1fr); }
+    > .docs > .wrap > .files { grid-template-columns: minmax(0, 1fr); }
+    > .health > .wrap > .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+}

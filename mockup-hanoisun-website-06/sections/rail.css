@@ -1,0 +1,190 @@
+/* Elevation-profile progress strip pinned under the header. */
+.hs6-rail-c5w {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  z-index: 90;
+  display: flex;
+  align-items: stretch;
+  height: var(--rail-h);
+  border-top: 1px solid rgb(255 255 255 / .06);
+  color: #fff;
+  transition: background .35s;
+
+  &.is-solid {
+    background: rgb(5 25 43 / .82);
+    backdrop-filter: blur(14px) saturate(1.3);
+    box-shadow: 0 10px 24px -18px rgb(0 0 0 / .8);
+  }
+
+  > .track {
+    position: relative;
+    flex: 1;
+    margin-left: var(--gutter);
+
+    > .profile {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+
+      > .ground { fill: rgb(140 207 244 / .12); }
+      > .walked { fill: url(#hs6-rail-walk); opacity: .9; }
+
+      > .ridge {
+        fill: none;
+        stroke: rgb(255 255 255 / .45);
+        stroke-width: 1;
+        vector-effect: non-scaling-stroke;
+      }
+    }
+
+    > nav > .flags > li {
+      position: absolute;
+      left: var(--x);
+      top: 0;
+      bottom: 0;
+
+      > a {
+        position: absolute;
+        left: 0;
+        top: 2px;
+        height: max(10px, calc(var(--y) - 2px));
+        min-width: 24px;
+        text-decoration: none;
+
+        /* the pole, from the top of the strip down to the trail */
+        &::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          width: 1.5px;
+          background: rgb(255 255 255 / .55);
+        }
+
+        > .tag {
+          position: absolute;
+          left: 1.5px;
+          top: 0;
+          padding: 2px 4px;
+          border-radius: 0 3px 3px 0;
+          background: rgb(255 255 255 / .2);
+          color: #fff;
+          font: 700 8.5px/1 var(--font-mono);
+          letter-spacing: .04em;
+          white-space: nowrap;
+          transition: background .25s, color .25s;
+        }
+
+        > .name {
+          position: absolute;
+          left: 6px;
+          top: calc(var(--rail-h) + 2px);
+          padding: 6px 9px;
+          border-radius: 6px;
+          background: var(--navy-950);
+          color: #fff;
+          font: 600 12px/1 var(--font-body);
+          white-space: nowrap;
+          opacity: 0;
+          pointer-events: none;
+          transform: translateY(-4px);
+          transition: opacity .2s, transform .2s;
+        }
+
+        &:hover > .name, &:focus-visible > .name {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      &.is-passed > a > .tag {
+        background: var(--sun);
+        color: var(--navy-950);
+      }
+
+      &.is-current > a::before { background: var(--sun); }
+
+      &:last-child > a {
+        left: auto;
+        right: 0;
+
+        &::before { left: auto; right: 0; }
+        > .tag { left: auto; right: 1.5px; border-radius: 3px 0 0 3px; }
+        > .name { left: auto; right: 6px; }
+      }
+    }
+
+    > .runner {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: var(--sun);
+      box-shadow: 0 0 0 4px rgb(248 160 34 / .3), 0 0 14px 2px rgb(248 160 34 / .8);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        border: 1.5px solid var(--sun);
+        border-radius: 50%;
+        animation: hs6-rail-ping-c5w 1.6s ease-out infinite;
+      }
+    }
+  }
+
+  > .readout {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 var(--gutter) 0 16px;
+    font: 500 11px/1 var(--font-mono);
+    white-space: nowrap;
+
+    > .here {
+      color: rgb(255 255 255 / .7);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    > .km > b {
+      color: var(--sun);
+      font-size: 13px;
+    }
+
+    > .time {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: rgb(255 255 255 / .85);
+
+      > svg { color: var(--sky-300); }
+      > b { font-size: 12px; }
+    }
+  }
+}
+
+@keyframes hs6-rail-ping-c5w {
+  from { opacity: .9; transform: scale(.6); }
+  to { opacity: 0; transform: scale(1.6); }
+}
+
+@media (max-width: 900px) {
+  .hs6-rail-c5w > .readout > .here { display: none; }
+}
+
+@media (max-width: 560px) {
+  .hs6-rail-c5w > .track > nav > .flags > li > a > .tag { display: none; }
+  .hs6-rail-c5w > .readout { gap: 10px; padding-left: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs6-rail-c5w > .track > .runner::after { animation: none; }
+}

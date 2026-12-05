@@ -1,0 +1,86 @@
+/* Dải Bắc Nam. Màn rộng: một trục dọc theo vĩ độ. Màn hẹp: một hàng nút cuộn ngang. */
+
+.north-south-j2v {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+
+  > .end {
+    margin-left: 4px;
+    color: var(--ink-3);
+    font: 700 10.5px/1 var(--mono);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  > ol {
+    position: relative;
+    width: 100%;
+    height: var(--h);
+
+    /* trục dọc: trời xanh phía Bắc, nắng cam phía Nam */
+    &::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 17px;
+      width: 2px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--sky), var(--sun));
+      opacity: .55;
+    }
+
+    > li { position: absolute; top: var(--y); left: 0; right: 0; }
+    > li > a {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      align-items: center;
+      column-gap: 12px;
+      padding: 4px 12px 4px 0;
+      border-radius: 999px;
+      transition: background .15s;
+
+      > i {
+        grid-row: span 2;
+        justify-self: center;
+        width: var(--s);
+        height: var(--s);
+        border: 3px solid var(--paper);
+        border-radius: 50%;
+        background: var(--sun);
+        box-shadow: 0 0 0 1.5px var(--sun-deep);
+        transition: transform .2s var(--ease);
+      }
+      > b { font: 600 16.5px/1.2 var(--display); }
+      > small { color: var(--ink-3); font-size: 11.5px; }
+      &:hover { background: rgba(248, 160, 34, .12); }
+      &:hover > i { transform: scale(1.15); }
+      &[aria-current] { background: var(--night); color: #fff; }
+      &[aria-current] > small { color: var(--glow); }
+      &[aria-current] > i { border-color: var(--night); }
+    }
+  }
+
+  @media (max-width: 900px) {
+    display: block;
+
+    > .end { display: none; }
+    > ol {
+      display: flex;
+      gap: 8px;
+      height: auto;
+      margin-inline: calc(-1 * var(--gut));
+      padding: 2px var(--gut) 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      &::before { display: none; }
+      &::-webkit-scrollbar { display: none; }
+      > li { position: static; flex: none; }
+      > li > a { grid-template-columns: 26px auto; column-gap: 6px; padding: 6px 16px 6px 6px; border: 1px solid var(--line); background: var(--card); }
+      > li > a > i { border-color: var(--card); }
+      > li > a > b { font-size: 15px; }
+    }
+  }
+}

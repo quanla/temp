@@ -1,0 +1,280 @@
+/* Services board: alternating photo and card rows with an SVG wire drawn behind the cards and over the photos. */
+.circuit-v3n {
+  position: relative;
+  padding-block: clamp(90px, 11vw, 150px);
+  background:
+    radial-gradient(50% 40% at 100% 0%, rgb(31 157 226 / .1), transparent 70%),
+    var(--paper);
+
+  > .section-head { margin-bottom: clamp(50px, 7vw, 90px); }
+
+  > .board {
+    position: relative;
+    display: grid;
+    gap: clamp(60px, 8vw, 110px);
+
+    > .wire {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: visible;
+      pointer-events: none;
+
+      > .track {
+        fill: none;
+        stroke: rgb(10 42 67 / .14);
+        stroke-width: 2;
+        stroke-dasharray: 2 8;
+        stroke-linecap: round;
+      }
+
+      > .live {
+        fill: none;
+        stroke-width: 4;
+        stroke-linecap: round;
+        filter: drop-shadow(0 0 6px rgb(248 160 34 / .8));
+      }
+
+      > .spark { fill: #fff; filter: drop-shadow(0 0 8px #ffb648) drop-shadow(0 0 16px #f8a022); opacity: 0; transition: opacity .3s; }
+      > .halo { fill: rgb(248 160 34 / .25); opacity: 0; transition: opacity .3s; animation: circuit-halo-v3n 1.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+
+      &.is-live > .spark, &.is-live > .halo { opacity: 1; }
+    }
+
+    > .svc {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      align-items: center;
+
+      > .photo {
+        position: relative;
+        z-index: 1;
+        grid-column: 1 / 8;
+        grid-row: 1;
+        aspect-ratio: 4 / 3;
+        border-radius: 28px;
+        overflow: hidden;
+        background: var(--navy-800);
+        clip-path: inset(12% 12% 12% 12% round 28px);
+        transition: clip-path 1.2s var(--ease-out);
+
+        > img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transform: scale(1.25);
+          filter: saturate(.3) brightness(.7);
+          transition: transform 1.6s var(--ease-out), filter 1s;
+        }
+      }
+
+      > .card {
+        --mx: 50%;
+        --my: 50%;
+        position: relative;
+        z-index: 3;
+        grid-column: 7 / 13;
+        grid-row: 1;
+        padding: clamp(26px, 3vw, 40px);
+        border-radius: 28px;
+        background: var(--white);
+        box-shadow: 0 30px 70px -40px rgb(10 42 67 / .45);
+        isolation: isolate;
+        transition: box-shadow .6s;
+
+        /* Pointer light. */
+        &::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          border-radius: inherit;
+          background: radial-gradient(360px circle at var(--mx) var(--my), rgb(248 160 34 / .1), transparent 60%);
+        }
+
+        /* Border that lights up once powered. */
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          padding: 2px;
+          background: conic-gradient(from 210deg, var(--sun), var(--sky), var(--sun));
+          -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          -webkit-mask-composite: xor;
+          mask-composite: exclude;
+          opacity: 0;
+          transition: opacity .8s;
+          pointer-events: none;
+        }
+
+        > .node {
+          position: absolute;
+          right: -9px;
+          top: 46px;
+          width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          background: var(--white);
+          border: 3px solid rgb(10 42 67 / .2);
+          transition: border-color .4s, box-shadow .4s, background .4s;
+        }
+
+        > .idx {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font: 700 13px/1 var(--font-mono);
+          color: var(--ink-3);
+
+          > .led {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgb(10 42 67 / .15);
+            transition: background .4s, box-shadow .4s;
+          }
+        }
+
+        > h3 {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          margin-top: 16px;
+          font: 700 clamp(24px, 2.6vw, 34px)/1.15 var(--font-display);
+          letter-spacing: -.02em;
+
+          > .ico {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: var(--paper);
+            color: var(--ink-3);
+            transition: background .5s, color .5s, box-shadow .5s;
+          }
+        }
+
+        > .title { margin-top: 14px; font-weight: 600; color: var(--sky-600); }
+        > .sum { margin-top: 10px; color: var(--ink-2); }
+
+        > .figs {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-top: 22px;
+
+          > div {
+            flex: 1 1 120px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: var(--paper);
+            overflow: hidden;
+
+            > dd {
+              font: 700 20px/1.2 var(--font-display);
+              letter-spacing: -.02em;
+              transform: translateY(110%);
+              opacity: 0;
+              transition: transform .7s var(--ease-out), opacity .5s;
+            }
+
+            > dt { margin-top: 4px; font-size: 12px; color: var(--ink-3); }
+
+            &:nth-child(2) > dd { transition-delay: .1s; }
+            &:nth-child(3) > dd { transition-delay: .2s; }
+          }
+        }
+
+        > .text-link { margin-top: 22px; color: var(--sky-600); }
+      }
+
+      &.flip {
+        > .photo { grid-column: 6 / 13; }
+        > .card { grid-column: 1 / 7; }
+        > .card > .node { right: auto; left: -9px; }
+      }
+
+      &.more {
+        > .card {
+          grid-column: 4 / 10;
+          background: var(--navy-800);
+          color: var(--white);
+
+          > .node { right: auto; left: 50%; top: -9px; margin-left: -9px; }
+          > .sum { color: rgb(255 255 255 / .75); }
+          > .sum > b { display: inline-flex; align-items: center; gap: 4px; color: var(--sun-300); }
+          > .text-link { color: var(--sun-300); }
+        }
+      }
+
+      &.is-powered {
+        > .photo {
+          clip-path: inset(0 0 0 0 round 28px);
+
+          > img { transform: none; filter: none; }
+        }
+
+        > .card {
+          box-shadow: 0 40px 80px -40px rgb(248 160 34 / .55);
+
+          &::after { opacity: 1; }
+          > .node { border-color: var(--sun); background: #fff6e6; box-shadow: 0 0 0 6px rgb(248 160 34 / .2), 0 0 20px var(--sun); }
+          > .idx > .led { background: var(--sun); box-shadow: 0 0 10px var(--sun); }
+          > h3 > .ico { background: var(--sun); color: var(--navy-950); box-shadow: 0 10px 30px -8px rgb(248 160 34 / .8); }
+          > .figs > div > dd { transform: none; opacity: 1; }
+        }
+
+        > .card > h3 > .ico-sun > .i { animation: circuit-spin-v3n 10s linear infinite; }
+        > .card > h3 > .ico-fan > .i { animation: circuit-spin-v3n 1.4s linear infinite; }
+        > .card > h3 > .ico-bolt > .i { animation: circuit-flicker-v3n 1.6s steps(1) infinite; }
+        > .card > h3 > .ico-flame > .i { animation: circuit-flame-v3n 1s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+      }
+    }
+  }
+}
+
+@keyframes circuit-halo-v3n {
+  from { transform: scale(.4); opacity: .9; }
+  to { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes circuit-spin-v3n { to { transform: rotate(360deg); } }
+
+@keyframes circuit-flicker-v3n {
+  0%, 70%, 100% { opacity: 1; }
+  75% { opacity: .3; }
+  80% { opacity: 1; }
+  85% { opacity: .4; }
+}
+
+@keyframes circuit-flame-v3n {
+  from { transform: scale(1, 1) skewX(-2deg); }
+  to { transform: scale(1.06, 1.12) skewX(3deg); }
+}
+
+@media (max-width: 860px) {
+  .circuit-v3n > .board {
+    gap: 56px;
+    padding-left: calc(var(--gutter) + 22px);
+
+    > .svc, > .svc.flip, > .svc.more {
+      grid-template-columns: 1fr;
+
+      > .photo { grid-column: 1; grid-row: 1; aspect-ratio: 16 / 10; }
+
+      > .card {
+        grid-column: 1;
+        grid-row: 2;
+        margin: -40px 12px 0;
+      }
+
+      > .card > .node { left: -43px; right: auto; top: 40px; margin: 0; }
+    }
+
+    > .svc.more > .card { margin: 0; }
+  }
+}

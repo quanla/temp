@@ -1,0 +1,154 @@
+/* Trang một sản phẩm. */
+
+.product-n6c {
+  > .top {
+    padding: calc(var(--bar-h) + clamp(40px, 5vw, 64px)) 0 clamp(40px, 6vw, 80px);
+    background: linear-gradient(180deg, var(--sky-soft), var(--paper) 420px);
+  }
+
+  > .top > .wrap > .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(24px, 4.5vw, 68px);
+
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- ảnh ---------- */
+  > .top > .wrap > .grid > .gallery {
+    position: sticky;
+    top: calc(var(--bar-h) + 30px);
+    display: grid;
+    gap: 12px;
+
+    > .main {
+      aspect-ratio: 1 / .92;
+      padding: clamp(18px, 3vw, 44px);
+      border: 1px solid var(--line-2);
+      border-radius: clamp(22px, 2.6vw, 32px);
+      background: #fff;
+      cursor: zoom-in;
+    }
+    > .main > img { transition: transform .5s var(--ease); }
+    > .main:hover > img { transform: scale(1.04); }
+
+    > .thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+    > .thumbs > button {
+      width: 76px;
+      height: 76px;
+      padding: 8px;
+      border: 1.5px solid var(--line-2);
+      border-radius: var(--r-md);
+      background: #fff;
+      transition: border-color .15s;
+
+      &:hover { border-color: var(--ink-3); }
+      &[aria-current] { border-color: var(--sun); box-shadow: 0 0 0 3px rgba(248, 160, 34, .22); }
+    }
+
+    @media (max-width: 900px) {
+      position: static;
+    }
+  }
+
+  /* ---------- thông tin ---------- */
+  > .top > .wrap > .grid > .info {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+
+    > .brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      color: var(--ink-3);
+      font: 700 12px/1.4 var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+
+      > a:first-child { color: var(--sky-ink); }
+      > a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+      > i { padding: 2px 9px; border-radius: 999px; background: var(--sun-soft); color: var(--sun-ink); font-style: normal; letter-spacing: .04em; }
+    }
+    > .h2 { font-size: clamp(27px, 3vw, 40px); overflow-wrap: anywhere; }
+    > .model { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: -6px; color: var(--ink-2); font-size: 14px; }
+    > .model > .tag { padding: 5px 12px; font-size: 13px; letter-spacing: 0; text-transform: none; }
+
+    > .intro { display: grid; gap: 10px; color: var(--ink-2); font-size: 16.5px; line-height: 1.66; text-wrap: pretty; }
+
+    > .opts {
+      display: grid;
+      gap: 8px;
+
+      > span { color: var(--ink-3); font: 700 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+      > ul { display: flex; flex-wrap: wrap; gap: 6px; }
+      > ul > li { padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13.5px; font-weight: 700; }
+    }
+
+    > .specs {
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-md);
+      background: var(--card);
+
+      > div { display: grid; grid-template-columns: minmax(110px, 34%) minmax(0, 1fr); gap: 14px; padding: 11px 16px; border-bottom: 1px solid var(--line-2); font-size: 14.5px; }
+      > div:last-child { border-bottom: 0; }
+      > div > dt { color: var(--ink-3); }
+      > div > dd { font-weight: 600; overflow-wrap: anywhere; }
+    }
+
+    > .points {
+      display: grid;
+      gap: 9px;
+      font-size: 15px;
+
+      > li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; }
+      > li > .ico { width: 18px; height: 18px; margin-top: 3px; color: var(--sun-deep); }
+    }
+
+    > .buy {
+      display: grid;
+      gap: 14px;
+      margin-top: 6px;
+      padding: clamp(18px, 2vw, 24px);
+      border-radius: var(--r-lg);
+      background: var(--paper-2);
+
+      > p { display: grid; gap: 3px; }
+      > p > b { font: 700 21px/1.25 var(--display); }
+      > p > span { color: var(--ink-2); font-size: 14px; }
+      > .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+      > .acts > .btn { min-height: 52px; }
+
+      @media (max-width: 480px) {
+        > .acts > * { flex: 1 1 100%; }
+      }
+    }
+  }
+
+  /* ---------- thông tin chi tiết ---------- */
+  > .detail {
+    padding-block: clamp(36px, 5vw, 64px);
+    border-block: 1px solid var(--line-2);
+    background: var(--card);
+
+    > .wrap { display: grid; gap: 24px; max-width: 980px; }
+    > .wrap > .prose-b6m { font-size: 16px; }
+  }
+
+  > .more-products > .wrap > .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+
+    @media (max-width: 1040px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (max-width: 520px) {
+      gap: 10px;
+    }
+  }
+}

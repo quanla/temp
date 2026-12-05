@@ -1,0 +1,61 @@
+/* Trang Tin tức: dòng thời gian theo năm. */
+
+.news-d4w {
+  > .wrap {
+    display: grid;
+    gap: clamp(24px, 3vw, 36px);
+    max-width: 1060px;
+    padding-bottom: var(--sec-y);
+  }
+
+  > .wrap > .kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  > .wrap > .timeline {
+    display: grid;
+    gap: clamp(36px, 5vw, 60px);
+
+    /* bài mới nhất: ảnh lớn bên trái, chữ bên phải */
+    > .lead-post > .post-card-t5h {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(20px, 3.4vw, 48px);
+      padding: clamp(12px, 1.6vw, 18px);
+      border: 1px solid var(--line-2);
+      border-radius: calc(var(--r-lg) + 12px);
+      background: var(--card);
+
+      > .body { padding: 6px clamp(6px, 1.4vw, 20px) 6px 0; }
+    }
+
+    /* mỗi năm: số năm đứng yên bên trái khi cuộn qua các bài của năm đó */
+    > .year {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(18px, 4vw, 56px);
+      padding-top: clamp(24px, 3vw, 36px);
+      border-top: 1px solid var(--line);
+
+      > h2 { position: sticky; top: calc(var(--bar-h) + 30px); display: grid; gap: 4px; }
+      > h2 > b { color: var(--sun-deep); font: 700 clamp(34px, 4.4vw, 54px) / 1 var(--display); letter-spacing: -.03em; }
+      > h2 > span { color: var(--ink-3); font-size: 13.5px; font-weight: 500; }
+
+      > .list { display: grid; }
+      > .list > .post-card-t5h { grid-template-columns: 168px minmax(0, 1fr); gap: 20px; padding-block: 18px; border-bottom: 1px solid var(--line-2); }
+      > .list > .post-card-t5h:first-child { padding-top: 0; }
+      > .list > .post-card-t5h:last-child { padding-bottom: 0; border-bottom: 0; }
+      > .list > .post-card-t5h > .pic { aspect-ratio: 4 / 3; }
+      > .list > .post-card-t5h > .body > .title { font-size: 18px; }
+    }
+
+    @media (max-width: 760px) {
+      > .lead-post > .post-card-t5h { grid-template-columns: minmax(0, 1fr); }
+      > .lead-post > .post-card-t5h > .body { padding: 0 6px 10px; }
+      > .year { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      > .year > h2 { position: static; display: flex; align-items: baseline; gap: 12px; }
+      > .year > .list > .post-card-t5h { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; }
+      > .year > .list > .post-card-t5h > .pic { aspect-ratio: 1; }
+      > .year > .list > .post-card-t5h > .body > .title { font-size: 16px; }
+    }
+  }
+}

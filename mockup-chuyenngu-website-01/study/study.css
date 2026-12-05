@@ -1,0 +1,238 @@
+/* Trang Học tập. */
+
+.study-n6e {
+  /* ---------- bảy ngoại ngữ chuyên ---------- */
+  > .langs > .wrap > .explorer {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(16px, 2.4vw, 28px);
+  }
+  > .langs > .wrap > .explorer > .tabs {
+    position: sticky;
+    top: calc(var(--bar-h) + 70px);
+    display: grid;
+    gap: 4px;
+
+    > .tab {
+      display: grid;
+      gap: 2px;
+      padding: 12px 18px;
+      border-left: 3px solid transparent;
+      border-radius: var(--r-sm);
+      transition: background .2s, border-color .2s, color .2s;
+    }
+    > .tab > b { font: 600 22px/1.25 var(--serif); }
+    > .tab > span { color: var(--ink-3); font-size: 13.5px; }
+    > .tab:hover { background: var(--paper-2); }
+    > .tab.is-on { border-left-color: var(--flame); background: var(--navy-900); color: #fff; }
+    > .tab.is-on > span { color: rgba(255, 255, 255, .72); }
+  }
+
+  > .langs > .wrap > .explorer > [data-panel] > .panel {
+    padding: clamp(22px, 3.4vw, 44px);
+    border-radius: var(--r-lg);
+    background: var(--white);
+    box-shadow: var(--lift);
+
+    > header { display: grid; gap: 6px; }
+    > header > .hello {
+      overflow: hidden;
+      margin-bottom: 6px;
+      background: linear-gradient(100deg, var(--blue), var(--sky));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font: 600 clamp(46px, 7.4vw, 96px) / 1.12 var(--serif);
+      letter-spacing: -.02em;
+      white-space: nowrap;
+    }
+    > header > .hello.is-wide { font-size: clamp(34px, 5.4vw, 68px); line-height: 1.3; }
+    > header > .no { color: var(--flame); font: 600 13px/1 var(--sans); letter-spacing: .12em; }
+    > header > .since {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-2);
+      font-size: 14.5px;
+    }
+    > header > .since > .icon { color: var(--azure); }
+
+    > .facts {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    > .facts > li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 12px;
+      max-width: 74ch;
+      font-size: 16.5px;
+    }
+    > .facts > li > .icon { margin-top: 3px; color: var(--flame); }
+
+    > .cols {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+      gap: clamp(20px, 3.4vw, 44px);
+      margin-top: 30px;
+    }
+    > .cols > div > h4 {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--navy-900);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    > .cols > div > h4 > span { color: var(--ink-3); }
+    > .cols > .who > ul { margin-bottom: 14px; }
+    > .cols > .who > ul > li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 15px;
+    }
+    > .cols > .who > ul > li > i {
+      min-width: 30px;
+      color: var(--ink-3);
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 600;
+    }
+    > .cols > .reads > .none { padding: 16px 0; color: var(--ink-3); font-size: 14.5px; }
+    > .cols > .reads > .post-row-k2m { grid-template-columns: 56px 1fr; gap: 14px; padding: 12px 0; }
+    > .cols > .reads > .post-row-k2m > .icon { display: none; }
+  }
+
+  /* ---------- ngoại ngữ 2 ---------- */
+  > .second > .wrap > .box {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 72px);
+
+    > div > p:last-child { margin-top: 12px; color: var(--ink-2); }
+    > ul {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    > ul > li {
+      display: grid;
+      align-content: center;
+      gap: 3px;
+      min-height: 84px;
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: var(--white);
+    }
+    > ul > li > b { font: 600 clamp(17px, 1.7vw, 21px) / 1.2 var(--serif); }
+    > ul > li > small { color: var(--ember); font-size: 12px; font-weight: 500; }
+    > ul > li.is-new { box-shadow: inset 0 3px 0 var(--flame); }
+  }
+
+  /* ---------- chương trình ---------- */
+  > .program > .wrap > .layers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 24px);
+
+    > li {
+      display: grid;
+      align-content: start;
+      gap: 8px;
+      padding: 22px 22px 24px;
+      border-radius: var(--r-md);
+      /* Vạch trên đầu dài dần: chương trình được bồi thêm qua từng năm học. */
+      background:
+        linear-gradient(90deg, var(--flame) calc((var(--i) + 1) / 6 * 100%), var(--line) 0) top / 100% 4px no-repeat,
+        var(--white);
+      box-shadow: var(--lift);
+    }
+    > li > .year { color: var(--blue); font: 600 14px/1 var(--sans); letter-spacing: .04em; }
+    > li > p { color: var(--ink-2); font-size: 15px; }
+  }
+  > .program > .wrap > .field-trip {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px clamp(16px, 2.4vw, 28px);
+    margin-top: clamp(20px, 3vw, 36px);
+    padding: clamp(20px, 2.8vw, 32px);
+    border-radius: var(--r-lg);
+    background: var(--navy-900);
+    color: #fff;
+
+    > .glyph {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .1);
+      color: var(--gold);
+      font-size: 20px;
+    }
+    > div > p { margin-top: 4px; color: rgba(255, 255, 255, .78); font-size: 15px; }
+    > .chips { max-width: 380px; justify-content: flex-end; }
+    > .chips > .chip { border-color: rgba(255, 255, 255, .24); background: none; color: #fff; }
+  }
+
+  /* ---------- học bổng, du học ---------- */
+  > .abroad > .wrap > .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: clamp(20px, 3.4vw, 48px);
+
+    > .lead > .post-card-k2m > .body > .title { font-size: clamp(20px, 2vw, 25px); }
+    > .list > .post-item-k2m:first-child { padding-top: 0; }
+    > .list > .post-item-k2m { grid-template-columns: clamp(96px, 20%, 160px) 1fr; padding: 18px 0; }
+  }
+  > .abroad > .wrap > .sub { margin: clamp(36px, 5vw, 60px) 0 18px; }
+  > .abroad > .wrap > .trips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 24px);
+  }
+
+  @media (max-width: 960px) {
+    > .langs > .wrap > .explorer { grid-template-columns: minmax(0, 1fr); }
+    > .langs > .wrap > .explorer > .tabs {
+      position: static;
+      display: flex;
+      margin-inline: calc(var(--gut) * -1);
+      padding-inline: var(--gut);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    > .langs > .wrap > .explorer > .tabs > .tab {
+      flex: none;
+      border-left: 0;
+      border-bottom: 3px solid transparent;
+    }
+    > .langs > .wrap > .explorer > .tabs > .tab > b { font-size: 19px; white-space: nowrap; }
+    > .langs > .wrap > .explorer > .tabs > .tab > span { white-space: nowrap; }
+    > .langs > .wrap > .explorer > .tabs > .tab.is-on { border-bottom-color: var(--flame); }
+    > .second > .wrap > .box { grid-template-columns: minmax(0, 1fr); }
+    > .program > .wrap > .layers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    > .program > .wrap > .field-trip { grid-template-columns: auto minmax(0, 1fr); }
+    > .program > .wrap > .field-trip > .chips { grid-column: 1 / -1; max-width: none; justify-content: flex-start; }
+    > .abroad > .wrap > .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 680px) {
+    > .langs > .wrap > .explorer > [data-panel] > .panel > .cols { grid-template-columns: minmax(0, 1fr); }
+    > .second > .wrap > .box > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    > .program > .wrap > .layers { grid-template-columns: minmax(0, 1fr); }
+    > .abroad > .wrap > .trips { grid-template-columns: minmax(0, 1fr); }
+  }
+}

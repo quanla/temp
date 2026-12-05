@@ -1,0 +1,26 @@
+/* Trang "không tìm thấy". */
+
+.missing-v8d {
+  padding: calc(var(--bar-h) + clamp(60px, 9vw, 120px)) 0 var(--sec-y);
+  background: linear-gradient(180deg, var(--sky-soft), var(--paper) 70%);
+  text-align: center;
+
+  > .wrap {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+
+    /* mặt trời đang lặn: nửa hình tròn trên một đường chân trời */
+    > .sun {
+      width: 132px;
+      height: 66px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--night);
+      border-radius: 132px 132px 0 0;
+      background: radial-gradient(circle at 50% 100%, var(--glow), var(--sun) 62%);
+      box-shadow: 0 -18px 60px -8px rgba(248, 160, 34, .7);
+    }
+    > .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+    > nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+  }
+}
