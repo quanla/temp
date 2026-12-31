@@ -1,0 +1,145 @@
+/* Top bar: ink while it sits over the ink hero (so it blends in at the top), white once the hero is gone. */
+.bar-n6q {
+  --bg: rgba(10, 11, 13, .92);
+  --fg: #fff;
+  --line: transparent;
+  --edge: rgba(255, 255, 255, .34);
+  --accent: var(--gold);
+
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--bar-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+  backdrop-filter: blur(10px);
+  transition: background-color .25s, color .25s, border-color .25s;
+
+  &.is-solid {
+    --bg: rgba(255, 255, 255, .94);
+    --fg: var(--ink);
+    --line: var(--rule);
+    --edge: rgba(10, 11, 13, .3);
+    --accent: var(--cobalt);
+  }
+
+  > .in {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    width: min(100% - 2 * var(--gut), 1440px);
+    height: 100%;
+    margin-inline: auto;
+
+    > .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-stretch: 112%;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+
+      > .mark {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    > .links {
+      display: flex;
+      gap: 2px;
+      margin-right: auto;
+
+      > a,
+      > button {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 5px;
+        padding: 8px 12px;
+        font-weight: 500;
+        font-size: 14.5px;
+        text-decoration: underline transparent 2px;
+        text-underline-offset: 6px;
+        transition: text-decoration-color .2s;
+
+        &:hover { text-decoration-color: var(--accent); }
+
+        > small {
+          font: 500 10.5px var(--mono);
+          color: var(--accent);
+        }
+      }
+    }
+
+    > .tools {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+
+      > .find {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 10px 0 12px;
+        border: 1px solid var(--edge);
+        font-size: 13.5px;
+        transition: border-color .2s;
+
+        &:hover { border-color: var(--fg); }
+      }
+
+      > .app {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: underline transparent 2px;
+        text-underline-offset: 6px;
+
+        &:hover { text-decoration-color: var(--accent); }
+      }
+
+      > .btn { gap: .4em; }
+
+      > .menu {
+        display: none;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--edge);
+        font-size: 18px;
+      }
+    }
+  }
+
+  @media (max-width: 1080px) {
+    > .in {
+      gap: 12px;
+
+      > .brand { margin-right: auto; }
+      > .links { display: none; }
+
+      > .tools {
+        gap: 8px;
+
+        > .find,
+        > .app { display: none; }
+        > .menu { display: grid; }
+      }
+    }
+  }
+
+  /* On a phone the button reads "Demo", so brand, button and menu fit on one row. */
+  @media (max-width: 520px) {
+    > .in > .brand {
+      font-size: 13px;
+      letter-spacing: .14em;
+    }
+    > .in > .tools > .btn > .long { display: none; }
+  }
+}

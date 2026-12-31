@@ -1,0 +1,251 @@
+/* Giải pháp: trang tổng quan (.services-f3t), trang từng mảng (.service-f3t) và hai khối dùng ở cả hai trang. */
+
+/* Con số nổi bật của một mảng dịch vụ. */
+.figures-f3t {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(20px, 3vw, 40px);
+
+  > li { display: grid; gap: 2px; padding-left: 14px; border-left: 3px solid var(--sun); }
+  > li > b { font: 700 clamp(22px, 2.4vw, 30px) / 1.1 var(--display); letter-spacing: -.02em; white-space: nowrap; }
+  > li > span { color: var(--ink-2); font-size: 13.5px; }
+}
+
+/* "Tại sao chọn chúng tôi?" */
+.reasons-f3t {
+  background: var(--paper-2);
+
+  > .wrap > ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+
+    > li {
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      padding: clamp(20px, 2.4vw, 30px);
+      border-radius: var(--r-lg);
+      background: var(--card);
+    }
+    > li > .ic { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 6px; border-radius: 50%; background: var(--sun-soft); color: var(--sun-ink); }
+    > li > b { font: 600 21px/1.25 var(--display); }
+    > li > p { color: var(--ink-2); font-size: 15px; }
+
+    @media (max-width: 760px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* ---------- trang tổng quan ---------- */
+.services-f3t {
+  > .rows {
+    display: grid;
+    gap: clamp(40px, 6vw, 88px);
+    padding-block: clamp(10px, 2vw, 24px) var(--sec-y);
+  }
+
+  > .rows > .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 76px);
+
+    > .pic { aspect-ratio: 5 / 4; border-radius: clamp(22px, 2.6vw, 32px); }
+    > .pic > img { transition: transform .8s var(--ease); }
+    > .pic:hover > img { transform: scale(1.04); }
+    > .pic > .n {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--sun);
+      color: var(--night-2);
+      font-size: 16px;
+      font-weight: 700;
+    }
+    &:nth-child(even) > .pic { order: 2; }
+
+    > .text { display: grid; gap: 16px; justify-items: start; min-width: 0; }
+    > .text > .name { display: inline-flex; align-items: center; gap: 10px; color: var(--sun-ink); font: 700 12.5px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    > .text > .name > .ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--sun-soft); }
+    > .text > .h3 { font-size: clamp(24px, 2.7vw, 36px); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+    > .text > .sum { max-width: 54ch; color: var(--ink-2); font-size: 16.5px; }
+    > .text > .figures-f3t { margin-block: 4px; }
+    > .text > .topics {
+      display: grid;
+      gap: 7px;
+      font-size: 15px;
+
+      > li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 9px; }
+      > li > .ico { width: 17px; height: 17px; margin-top: 4px; color: var(--sun-deep); }
+    }
+    > .text > .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 6px; }
+
+    @media (max-width: 860px) {
+      grid-template-columns: minmax(0, 1fr);
+      &:nth-child(even) > .pic { order: 0; }
+      > .pic { aspect-ratio: 16 / 10; }
+    }
+  }
+}
+
+/* ---------- trang từng mảng ---------- */
+.service-f3t {
+  > .wrap { display: grid; gap: clamp(22px, 3vw, 36px); padding-bottom: var(--sec-y); }
+
+  > .wrap > .switch {
+    display: flex;
+    gap: 6px;
+    margin-inline: calc(-1 * var(--gut));
+    padding-inline: var(--gut);
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+    > .chip { min-height: 44px; padding-inline: 18px; font-size: 14.5px; }
+  }
+
+  > .wrap > .banner {
+    position: relative;
+
+    > .pic { aspect-ratio: 21 / 8; border-radius: clamp(22px, 2.6vw, 32px); }
+    > .figures-f3t {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      padding: 16px 22px 16px 18px;
+      border-radius: var(--r-md);
+      background: rgba(255, 255, 255, .94);
+      box-shadow: var(--lift);
+      backdrop-filter: blur(8px);
+    }
+
+    @media (max-width: 760px) {
+      display: grid;
+      gap: 16px;
+      > .pic { aspect-ratio: 16 / 10; }
+      > .figures-f3t { position: static; padding: 0; background: none; box-shadow: none; }
+    }
+  }
+
+  > .wrap > .split {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: clamp(24px, 3.6vw, 56px);
+    margin-top: clamp(8px, 2vw, 24px);
+
+    > .toc {
+      position: sticky;
+      top: calc(var(--bar-h) + 30px);
+      display: grid;
+      gap: 12px;
+
+      > p { color: var(--ink-3); font: 700 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+      > ol { display: grid; border-left: 2px solid var(--line); }
+      > ol > li > button {
+        display: -webkit-box;
+        overflow: hidden;
+        margin-left: -2px;
+        padding: 7px 0 7px 14px;
+        border-left: 2px solid transparent;
+        color: var(--ink-2);
+        font-size: 14px;
+        line-height: 1.4;
+        text-align: left;
+        transition: color .15s, border-color .15s;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+
+        &:hover { border-color: var(--sun); color: var(--ink); }
+      }
+    }
+
+    > .content { display: grid; gap: clamp(26px, 3.4vw, 40px); min-width: 0; }
+    > .content > .group { margin-bottom: -8px; color: var(--sun-ink); font: 700 12.5px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    > .content > .part { display: grid; gap: 14px; scroll-margin-top: 104px; }
+    > .content > .part > h2 { font: 700 clamp(22px, 2.4vw, 30px) / 1.2 var(--display); letter-spacing: -.016em; text-wrap: balance; }
+    > .content > .part.is-intro > .prose-b6m { color: var(--ink); font-size: clamp(18px, 1.7vw, 21px); line-height: 1.6; }
+
+    > .cta {
+      position: sticky;
+      top: calc(var(--bar-h) + 30px);
+      display: grid;
+      gap: 10px;
+      padding: 22px 20px;
+      border-radius: var(--r-lg);
+      background: linear-gradient(165deg, var(--night-3), var(--night-2) 75%);
+      color: #fff;
+
+      > b { font: 600 21px/1.25 var(--display); }
+      > p { margin-bottom: 6px; color: rgba(255, 255, 255, .78); font-size: 14.5px; }
+      > .phone { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding-top: 6px; color: var(--glow); font-size: 15px; font-weight: 700; }
+      > .phone > .ico { width: 17px; height: 17px; }
+    }
+
+    @media (max-width: 1100px) {
+      grid-template-columns: minmax(0, 1fr) 300px;
+      > .toc { display: none; }
+    }
+    @media (max-width: 820px) {
+      grid-template-columns: minmax(0, 1fr);
+      > .cta { position: static; }
+    }
+  }
+
+  /* ---------- quy trình (chỉ mảng điện mặt trời có) ---------- */
+  > .steps {
+    padding-block: clamp(44px, 6vw, 80px);
+    background: var(--night);
+    color: #fff;
+
+    > .wrap { display: grid; gap: 30px; }
+    > .wrap > ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    > .wrap > ol > li {
+      position: relative;
+      padding: 24px 18px 0 0;
+      border-top: 2px solid rgba(255, 255, 255, .2);
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: -8px;
+        left: 0;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--sun);
+        box-shadow: 0 0 0 5px rgba(248, 160, 34, .22);
+      }
+      > .n { color: var(--glow); font-size: 12px; font-weight: 700; }
+      > b { display: block; margin: 6px 0; font: 600 17.5px/1.25 var(--display); }
+      > p { color: rgba(255, 255, 255, .72); font-size: 13.5px; line-height: 1.55; }
+    }
+
+    @media (max-width: 1040px) {
+      > .wrap > ol { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 34px; }
+    }
+    @media (max-width: 620px) {
+      > .wrap > ol { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+      > .wrap > ol > li { padding: 0 0 24px 30px; border-top: 0; border-left: 2px solid rgba(255, 255, 255, .2); }
+      > .wrap > ol > li::before { top: 2px; left: -8px; }
+      > .wrap > ol > li:last-child { padding-bottom: 0; border-left-color: transparent; }
+    }
+  }
+
+  > .works > .wrap > .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(26px, 3vw, 40px) clamp(16px, 2vw, 26px);
+
+    @media (max-width: 860px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

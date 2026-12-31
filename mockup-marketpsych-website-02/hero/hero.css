@@ -1,0 +1,121 @@
+/* Hero poster. hero.js sets the h1 font size so the words span their column; the clamp below is the pre-script fallback. */
+.hero-t2k {
+  position: relative;
+  padding-top: calc(var(--bar-h) + clamp(24px, 4vw, 52px));
+  overflow: hidden;
+
+  > .wrap {
+    padding-bottom: clamp(36px, 5vw, 64px);
+
+    > .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: clamp(16px, 2vw, 26px);
+      color: var(--gold);
+
+      > i {
+        width: 8px;
+        height: 8px;
+        background: currentColor;
+      }
+    }
+
+    > .lockup {
+      display: grid;
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 32px clamp(32px, 5vw, 72px);
+
+      > h1 {
+        font-stretch: 62%;
+        font-weight: 800;
+        font-size: clamp(60px, 11vw, 180px);
+        line-height: .82;
+        text-transform: uppercase;
+
+        > .a,
+        > .b {
+          display: block;
+          width: max-content;
+          white-space: nowrap;
+        }
+
+        > .b {
+          background: var(--tape-img) 0 50% / 260% 100% repeat-x;
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          image-rendering: pixelated;
+          animation: hero-drift 90s linear infinite alternate;
+        }
+
+        /* The step between the two words: a hairline that reads "into" and ends in an arrow. */
+        > .into {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          height: clamp(22px, 2.6vw, 34px);
+          margin: .045em 0 .03em;
+          font-stretch: 125%;
+          font-weight: 600;
+          font-size: 11px;
+          line-height: 1;
+          letter-spacing: .2em;
+          color: var(--gold);
+
+          &::before,
+          &::after {
+            content: "";
+            height: 1px;
+            background: var(--line);
+          }
+          &::before { flex: 0 0 clamp(20px, 5vw, 72px); }
+          &::after {
+            flex: 1;
+            order: 1;
+          }
+
+          > .ico {
+            order: 2;
+            width: 18px;
+            height: 18px;
+            margin-left: -12px;
+          }
+        }
+      }
+
+      > .pitch {
+        display: grid;
+        gap: clamp(20px, 2.4vw, 32px);
+        padding-bottom: .5em;
+
+        > .lede {
+          max-width: 34ch;
+          font-size: clamp(17px, 1.45vw, 20px);
+          line-height: 1.42;
+          color: rgba(255, 255, 255, .86);
+        }
+
+        > .actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 1000px) {
+    > .wrap > .lockup {
+      grid-template-columns: minmax(0, 1fr);
+
+      > .pitch > .lede { max-width: 46ch; }
+    }
+  }
+}
+
+@keyframes hero-drift {
+  from { background-position-x: 0%; }
+  to { background-position-x: 100%; }
+}

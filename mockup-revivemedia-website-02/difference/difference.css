@@ -1,0 +1,135 @@
+/* The Revive Difference page. */
+
+.difference-d1z {
+  > .page-head-b2r > .wrap > .h1 { max-width: 17ch; }
+
+  /* a row of identical keys with one that is not */
+  > .page-head-b2r > .wrap > .odd {
+    display: flex;
+    align-items: end;
+    gap: clamp(5px, 1vw, 12px);
+    width: 100%;
+    max-width: 720px;
+    height: 76px;
+    margin-top: clamp(12px, 2vw, 24px);
+  }
+  > .page-head-b2r > .wrap > .odd > i {
+    flex: 1;
+    height: 44px;
+    border: 1px solid var(--rule-2);
+    border-radius: 9px;
+    background: var(--plate);
+    box-shadow: var(--keycap);
+
+    &.is-odd {
+      height: 68px;
+      border-color: var(--brand);
+      background: var(--brand);
+      box-shadow: inset 0 -5px 0 rgba(19, 19, 22, .22), 0 14px 24px -12px var(--brand);
+    }
+  }
+
+  /* numbered cards share one look across the two split sections */
+  > .sec > .split > .cards { grid-template-columns: minmax(0, 1fr); }
+  > .sec > .split > .cards > .card {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 6px 16px;
+    padding: 22px 24px 26px;
+
+    > .label {
+      grid-row: span 2;
+      padding-top: 6px;
+    }
+    > .h3 { font-size: clamp(20px, 2vw, 26px); }
+    > p { grid-column: 2; }
+  }
+
+  /* numbers on meters */
+  > .numbers > .wrap {
+    display: grid;
+    gap: clamp(28px, 4vw, 52px);
+  }
+  > .numbers > .wrap > ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 48px);
+  }
+  > .numbers > .wrap > ul > li {
+    display: grid;
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--lcd-rule);
+    font-weight: 600;
+
+    > b {
+      font-size: clamp(44px, 6vw, 84px);
+      font-weight: 800;
+      font-stretch: 122%;
+      line-height: .9;
+      letter-spacing: -.045em;
+    }
+    > .scale {
+      display: flex;
+      gap: 3px;
+      height: 18px;
+    }
+    > .scale > i {
+      flex: 1;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, .12);
+    }
+    > .scale > i.is-lit { background: var(--c-audio); }
+    > .scale > i.is-over { background: rgba(255, 59, 48, .22); }
+    > .scale > i.is-over.is-lit { background: var(--live); }
+  }
+
+  /* culture and vision: one long statement each */
+  > .culture > .wrap,
+  > .vision > .grid > .big {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+  }
+  > .culture > .wrap > .statement,
+  > .vision > .grid > .big > .statement {
+    max-width: 34em;
+    font-size: clamp(19px, 2vw, 26px);
+    font-weight: 500;
+    font-stretch: 104%;
+    line-height: 1.38;
+    letter-spacing: -.008em;
+  }
+  > .culture > .wrap > .btn { margin-top: 8px; }
+
+  > .vision { border-top: 1px solid var(--rule); }
+  > .vision > .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: end;
+    gap: clamp(24px, 4vw, 64px);
+  }
+  > .vision > .grid > .how {
+    display: grid;
+    gap: 14px;
+    padding: 22px 24px 26px;
+    border-radius: var(--r-lg);
+    background: var(--lcd);
+    color: var(--lcd-ink);
+    box-shadow: inset 0 -6px 0 var(--brand);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    > .label { color: var(--lcd-dim); }
+  }
+
+  > .choosing > .wrap > .btn { margin-top: clamp(20px, 3vw, 36px); }
+
+  @media (max-width: 860px) {
+    > .numbers > .wrap > ul,
+    > .vision > .grid { grid-template-columns: minmax(0, 1fr); }
+    > .sec > .split > .cards > .card { grid-template-columns: minmax(0, 1fr); }
+    > .sec > .split > .cards > .card > .label { grid-row: auto; }
+    > .sec > .split > .cards > .card > p { grid-column: 1; }
+  }
+}

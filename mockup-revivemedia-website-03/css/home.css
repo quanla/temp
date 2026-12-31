@@ -1,0 +1,81 @@
+/* Mockup 02: same page as revivemedia.com, with native scrolling and no scroll-linked motion. */
+
+html {
+  scroll-behavior: auto;
+}
+
+/* Content that used to slide up and fade in on scroll is simply there. */
+.scroll-to-animate__fade-in,
+.scroll-to-animate__move-up--fade-in {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* "Why choose us" screenshots swing in and out; js/home.js sets the angle from the scroll position. */
+.why-choose-us__image-container {
+  will-change: transform;
+}
+
+/* Desktop "Our Services" menu: opens on hover or keyboard focus. */
+.navbar-2--desktop-link.our-services > .our-services--pop-up--container.navbar-2 {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s ease, visibility .2s;
+}
+.navbar-2--desktop-link.our-services:hover > .our-services--pop-up--container.navbar-2,
+.navbar-2--desktop-link.our-services:focus-within > .our-services--pop-up--container.navbar-2 {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Mobile "Our Services" accordion. */
+.our-services--trigger {
+  cursor: pointer;
+}
+.our-services--trigger > img {
+  transition: transform .3s ease;
+}
+.our-services--trigger.open > img {
+  transform: rotate(180deg);
+}
+.our-services--expand.navbar-2 {
+  display: none;
+}
+.our-services--trigger.open + .our-services--expand.navbar-2 {
+  display: block;
+}
+
+/* Static stand-in for the HubSpot demo form. */
+.demo-form-rvm > fieldset {
+  border: 0;
+  padding: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+.demo-form-rvm .inputs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.demo-form-rvm .hs-form-required {
+  color: #ae58ff;
+  margin-left: 2px;
+}
+.demo-form-rvm .hs-input.invalid-rvm {
+  border-color: #ff6b6b;
+}
+.demo-form-rvm__status {
+  margin: 16px 0 0;
+  min-height: 1.5em;
+  color: #f9f9f9;
+  opacity: .8;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .the-problem--card--wrapper {
+    animation: none;
+  }
+}

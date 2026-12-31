@@ -1,0 +1,96 @@
+.cn2-reader-y3h {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(2, 10, 38, .55);
+  opacity: 0;
+  visibility: hidden;
+  /* visibility đổi ngay khi mở (để focus được ô nhập / nút đóng) và chỉ trễ lại khi đóng. */
+  transition: opacity .3s, visibility 0s .3s;
+
+  > .panel {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    width: min(100% - 20px, 540px);
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--card);
+    box-shadow: 0 30px 80px -20px rgba(2, 10, 38, .7);
+    transform: translateX(calc(100% + 20px));
+    transition: transform .45s var(--ease);
+
+    > .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 14px 14px 24px;
+      border-bottom: 1px solid var(--line);
+
+      > .close {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--paper);
+        transition: background .2s, color .2s;
+
+        &:hover { background: var(--navy-900); color: #fff; }
+      }
+    }
+
+    > .scroll {
+      overflow: auto;
+      padding: 22px 24px 32px;
+      overscroll-behavior: contain;
+
+      > .when {
+        display: flex;
+        gap: 12px;
+        margin-top: 22px;
+        font: 500 12px/1 var(--mono);
+        color: var(--ink-3);
+
+        > time { color: var(--blue); }
+      }
+
+      > h2 { margin-top: 12px; }
+      > .excerpt { margin-top: 16px; font-size: 16.500px; color: var(--ink-2); }
+
+      > .note {
+        margin: 20px 0;
+        padding: 14px 16px;
+        border-left: 3px solid var(--gold);
+        border-radius: 4px 12px 12px 4px;
+        background: var(--paper);
+        font-size: 13.500px;
+        color: var(--ink-2);
+      }
+
+      > .more-list {
+        margin-top: 36px;
+
+        > h3 {
+          padding-bottom: 12px;
+          border-bottom: 2px solid var(--navy-900);
+          font: 500 12px/1 var(--mono);
+          letter-spacing: .09em;
+          text-transform: uppercase;
+          color: var(--ink-2);
+        }
+      }
+    }
+  }
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .3s, visibility 0s;
+
+    > .panel { transform: none; }
+  }
+}

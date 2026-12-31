@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>FEVO · Create Shared Memorable Experiences</title>
+  <meta name="description" content="Concept redesign of the FEVO homepage: live event e-commerce that makes it easy to build, buy and share events.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23fad105'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="fevo-q7m">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6zM14 5v3M14 11v2M14 16v3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1M16 4.700a3.500 3.500 0 0 1 0 6.600M18.500 14.300a5 5 0 0 1 3 4.700v1"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9.500 9h5M9.500 13h5M9.500 17h3"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 12h16v8H4zM3 8h18v4H3zM12 8v12M12 8C10.500 5 7 4.500 7 6.500S10 8 12 8zM12 8c1.500-3 5-3.500 5-1.500S14 8 12 8z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-2.500 4L17 13H5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M7 20v-8M12 20V5M17 20v-11"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.900 5.100L18 10l-5.100 1.900L11 17l-1.900-5.100L4 10l5.100-1.900L11 3zM18.500 15l.800 2.200 2.200.800-2.200.800-.800 2.200-.800-2.200-2.200-.800 2.200-.800.800-2.200z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.500" cy="10" r="1.500"/><path d="m4 17 5-4 4 3 3-2 4 3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.500l2.200 10.500h9.800L19.500 7H7"/><circle cx="9" cy="18.500" r="1.200"/><circle cx="16.500" cy="18.500" r="1.200"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18h16M4.500 15 3 7l5 4 4-6 4 6 5-4-1.500 8h-15z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.200 6.800v.010"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="3"/><path d="M8 10.500V17M8 7.200v.010M12 17v-6.500M12 13.500a2.300 2.300 0 0 1 4.600 0V17"/></symbol>
+  </svg>
+
+  <header class="bar" data-bar>
+    <a class="logo" href="#top" aria-label="FEVO home">
+      <span class="logo-disc" aria-hidden="true"><b>FE</b><b>VO</b></span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-drop" data-drop>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="drop-products">
+          <span>Products</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+        <div class="drop" id="drop-products" hidden>
+          <ul class="drop-list" data-products></ul>
+          <a class="drop-all" href="https://fevo.com/products">
+            <span>Explore the product suite</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="nav-drop" data-drop>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="drop-solutions">
+          <span>Solutions</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+        <div class="drop drop-wide" id="drop-solutions" hidden>
+          <ul class="drop-list" data-solutions></ul>
+          <a class="drop-all" href="https://fevo.com/solutions">
+            <span>Solutions for everyone</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <a class="nav-link" href="https://fevo.com/case-studies">Case Studies</a>
+      <a class="nav-link" href="https://fevo.com/blog">Blog</a>
+      <a class="nav-link" href="https://fevo.com/about-us">About</a>
+    </nav>
+
+    <div class="bar-actions">
+      <a class="support" href="https://fevo.com/order-support">
+        <svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg>
+        <span>Order support</span>
+      </a>
+      <a class="btn btn-yellow" href="https://fevo.com/contact">Get in touch</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" data-burger>
+        <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="sheet" id="sheet" hidden>
+    <ul class="sheet-links" data-sheet-links></ul>
+    <a class="sheet-support" href="https://fevo.com/order-support">
+      <svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg>
+      <span>Bought tickets through FEVO? Order support</span>
+    </a>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-bowl" data-bowl>
+        <canvas role="img" aria-label="Seat map of a venue. Seats light up in clusters as one buyer's shared link brings in friends, and then their friends."></canvas>
+      </div>
+
+      <div class="hero-copy">
+        <h1 class="hero-title d"><span>Create <em>Shared</em></span> <span>Memorable</span> <span>Experiences</span></h1>
+        <p class="hero-sub">FEVO makes it easy to build, buy and share events, the way live-events are meant to be experienced.</p>
+        <div class="hero-cta">
+          <a class="btn btn-yellow btn-lg" href="https://fevo.com/contact">
+            <span>Get in touch</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#grow">See how it works</a>
+        </div>
+        <p class="hero-fan">Bought tickets through FEVO? <a href="https://fevo.com/order-support">Get order support</a></p>
+      </div>
+
+      <aside class="hud" aria-label="Seat map demo">
+        <p class="hud-label"><span class="hud-live" aria-hidden="true"></span>Try it</p>
+        <p class="hud-text">Tap an empty seat. Watch one buyer become a group.</p>
+        <ol class="hud-chain">
+          <li><b>1</b><span>buyer</span></li>
+          <li><b data-hud="direct">0</b><span>joined directly</span></li>
+          <li><b data-hud="indirect">0</b><span>through friends</span></li>
+        </ol>
+        <button class="hud-btn" type="button" data-hud-start>
+          <span>Start a group</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>
+        </button>
+      </aside>
+    </section>
+
+    <section class="stats" aria-label="FEVO in numbers">
+      <ul class="stats-grid">
+        <li class="stat">
+          <p class="stat-num d" data-count="800" data-suffix="+">800+</p>
+          <p class="stat-label">partners</p>
+          <p class="stat-note">Teams, venues, and festivals worldwide</p>
+        </li>
+        <li class="stat">
+          <p class="stat-num d" data-count="3" data-suffix="M">3M</p>
+          <p class="stat-label">tickets sold</p>
+          <p class="stat-note">Through our Social Checkout™</p>
+        </li>
+        <li class="stat">
+          <p class="stat-num d" data-count="1" data-prefix="$" data-suffix="B+">$1B+</p>
+          <p class="stat-label">revenue generated</p>
+          <p class="stat-note">For our partners and their fans</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="lineup" id="partners">
+      <div class="lineup-head">
+        <h2 class="d">Trusted by the biggest names in live events</h2>
+        <p>800+ brands worldwide trust FEVO to power their live event e-commerce. Together, we've sold over 3M tickets and generated over $1B in revenue.</p>
+      </div>
+      <div class="lineup-tools">
+        <div class="lineup-sub">
+          <h3>Our Partners</h3>
+          <p>Our partners know that fan engagement starts well before doors and gates open. They build communities around moments that matter.</p>
+        </div>
+        <div class="lineup-filter" role="group" aria-label="Highlight partners by type" data-lineup-filter></div>
+      </div>
+      <ul class="lineup-wall d" data-lineup></ul>
+    </section>
+
+    <section class="grow" id="grow">
+      <div class="split-head">
+        <h2 class="split-title">
+          <span class="split-pre">How partners</span>
+          <span class="d">Grow with FEVO</span>
+        </h2>
+        <div class="split-intro">
+          <p>A simple flow that turns effort into results. Build your Offer, share it with purpose, and convert engagement into sales.</p>
+          <a class="btn btn-ink" href="https://fevo.com/products">
+            <span>Learn more</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="flow" data-flow>
+        <article class="flow-step flow-build is-active" data-flow-step>
+          <button class="flow-tab" type="button" aria-controls="flow-build" aria-expanded="true">
+            <span class="flow-n">Step 1</span>
+            <span class="flow-name d">Build</span>
+            <span class="flow-text">Create and launch robust Offers in minutes with simple AI-powered workflows, integrated inventories and seamless add-ons.</span>
+          </button>
+          <div class="flow-panel" id="flow-build">
+            <div class="ui ui-build" role="img" aria-label="Illustration of the Offer builder: a title field, a description editor with an AI draft button, offer media, inventory for Section 104 at $109.38 and a Food and Beverage Package add-on.">
+              <div class="ui-rail">
+                <span><svg class="ico"><use href="#i-users"/></svg></span>
+                <span class="is-on"><svg class="ico"><use href="#i-doc"/></svg></span>
+                <span><svg class="ico"><use href="#i-ticket"/></svg></span>
+                <span><svg class="ico"><use href="#i-gift"/></svg></span>
+                <span><svg class="ico"><use href="#i-flag"/></svg></span>
+                <span><svg class="ico"><use href="#i-code"/></svg></span>
+              </div>
+              <div class="ui-form">
+                <div class="ui-field">
+                  <p class="ui-label">Title</p>
+                  <p class="ui-input"><span data-type="FEVO Rockets vs. Moonville">FEVO Rockets vs. Moonville</span><i class="ui-caret"></i></p>
+                  <p class="ui-hint"><span>40 character limit</span><span data-type-count>26/40</span></p>
+                </div>
+                <div class="ui-field">
+                  <p class="ui-label">Description</p>
+                  <div class="ui-rte">
+                    <p class="ui-rte-bar"><b>B</b><i>I</i><u>U</u><span>≡</span><span>1.</span><span>•</span><span>Aa</span></p>
+                    <p class="ui-rte-text">Bring the whole crew to Section 104. Add the Food &amp; Beverage Package at checkout and sit together.</p>
+                  </div>
+                  <p class="ui-ai"><svg class="ico"><use href="#i-spark"/></svg>Draft with AI</p>
+                </div>
+              </div>
+              <div class="ui-side">
+                <p class="ui-label">Offer Media</p>
+                <p class="ui-drop"><svg class="ico"><use href="#i-image"/></svg><span>Drop an image or video</span></p>
+                <p class="ui-label">Inventory</p>
+                <p class="ui-row"><span>Section 104</span><b>$109.38</b></p>
+                <p class="ui-label">Add-ons</p>
+                <p class="ui-row"><span>Food &amp; Beverage Package</span><i class="ui-toggle"></i></p>
+                <p class="ui-publish">Launch Offer</p>
+              </div>
+            </div>
+            <p class="flow-caption">Illustrative product UI</p>
+          </div>
+        </article>
+
+        <article class="flow-step flow-share" data-flow-step>
+          <button class="flow-tab" type="button" aria-controls="flow-share" aria-expanded="false">
+            <span class="flow-n">Step 2</span>
+            <span class="flow-name d">Share</span>
+            <span class="flow-text">Launch white-label Checkouts on your website or point to a beautiful FEVO landing pages. Then, tap into FEVO Distribution networks to amplify and reach your next fan.</span>
+          </button>
+          <div class="flow-panel" id="flow-share">
+            <div class="ui ui-share" role="img" aria-label="Illustration of a FEVO landing page for the 2025 FEVO City Music Festival Super Pass, with 475 plus people in the group and an invitation from Betty T., next to the channels it is shared on: a white-label Checkout, a FEVO landing page and FEVO Distribution.">
+              <div class="ui-page">
+                <p class="ui-chrome"><i></i><i></i><i></i><span>gofevo.com</span></p>
+                <div class="ui-poster"><span>FEVO City<br>Music Festival</span></div>
+                <p class="ui-page-title">2025 FEVO City Music Festival Super Pass</p>
+                <p class="ui-crowd">
+                  <span class="av-stack"><span class="av">BT</span><span class="av">RO</span><span class="av">SC</span><span class="av">AS</span><span class="av">MM</span></span>
+                  <b>475+</b>
+                </p>
+                <p class="ui-invite"><span class="av">BT</span>Betty T. invited you to grow the group!</p>
+                <p class="ui-join">Join the group</p>
+              </div>
+              <div class="ui-channels">
+                <p class="ui-label">Where it lives</p>
+                <p class="ui-chan is-on"><svg class="ico"><use href="#i-code"/></svg><span><b>White-label Checkout</b><span>On your website</span></span><svg class="ico ui-chan-check"><use href="#i-check"/></svg></p>
+                <p class="ui-chan is-on"><svg class="ico"><use href="#i-link"/></svg><span><b>FEVO landing page</b><span>gofevo.com</span></span><svg class="ico ui-chan-check"><use href="#i-check"/></svg></p>
+                <p class="ui-label">FEVO Distribution</p>
+                <p class="ui-chips"><span>Retail partners</span><span>Online partners</span><span>Net new audiences</span></p>
+                <p class="ui-reach"><svg class="ico"><use href="#i-chart"/></svg>Amplifying to your next fan</p>
+              </div>
+            </div>
+            <p class="flow-caption">Illustrative product UI</p>
+          </div>
+        </article>
+
+        <article class="flow-step flow-convert" data-flow-step>
+          <button class="flow-tab" type="button" aria-controls="flow-convert" aria-expanded="false">
+            <span class="flow-n">Step 3</span>
+            <span class="flow-name d">Convert</span>
+            <span class="flow-text">Quickly capture and add net new names to your database with a mobile-first checkout, supercharged with integrated incentives and social sharing.</span>
+          </button>
+          <div class="flow-panel" id="flow-convert">
+            <div class="ui ui-convert" role="img" aria-label="Illustration of a sharing network: Robert Ortiz at the centre influenced 6 people directly and 24 indirectly, producing $15,786 in revenue, 6 total buyers and 62 clicks.">
+              <div class="ui-graph" data-graph></div>
+              <div class="ui-metrics">
+                <div class="ui-tiles">
+                  <p><span>Revenue</span><b>$15,786.00</b></p>
+                  <p><span>Total Buyers</span><b>6</b></p>
+                  <p><span>Clicks</span><b>62</b></p>
+                </div>
+                <p class="ui-label">People Influenced</p>
+                <p class="ui-small">Directly: 6 • Indirectly: 24</p>
+                <div class="ui-table">
+                  <p class="ui-tr ui-th"><span>Name</span><span>Tickets</span><span>People</span><span>Revenue</span></p>
+                  <p class="ui-tr"><span>Alonzo Smith</span><span>2</span><span>2</span><span>$350.00</span></p>
+                  <p class="ui-tr"><span>Samantha Corey</span><span>2</span><span>2</span><span>$218.76</span></p>
+                  <p class="ui-tr"><span>Matt Moore</span><span>4</span><span>4</span><span>$437.52</span></p>
+                </div>
+              </div>
+            </div>
+            <p class="flow-caption">Illustrative product UI</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="fans" id="fans" data-fans data-step="0">
+      <div class="split-head">
+        <h2 class="split-title">
+          <span class="split-pre">How fans</span>
+          <span class="d">Experience FEVO</span>
+        </h2>
+        <div class="split-intro">
+          <p>Because clients can build bigger, Fans get more with FEVO. From discovery to checkout, FEVO brings fans together through shared moments and easy group buying.</p>
+        </div>
+      </div>
+
+      <div class="fans-body">
+        <ol class="fans-steps">
+          <li class="fan-step is-active" data-fan-step>
+            <h3 class="fan-kicker d">Buy your tickets</h3>
+            <div class="fan-detail">
+              <span class="fan-n" aria-hidden="true">01</span>
+              <div>
+                <h4>Check out in seconds</h4>
+                <p>A fast, secure checkout removes friction and keeps fans moving from intent to confirmation effortlessly.</p>
+              </div>
+            </div>
+            <div class="fan-inline" aria-hidden="true"><div class="phone"><div class="phone-screen" data-screen="buy"></div></div></div>
+          </li>
+          <li class="fan-step" data-fan-step>
+            <h3 class="fan-kicker d">Share with friends</h3>
+            <div class="fan-detail">
+              <span class="fan-n" aria-hidden="true">02</span>
+              <div>
+                <h4>One link brings your group together</h4>
+                <p>Easily share an Offer to form groups, invite friends, buy together, earn rewards and spread the word.</p>
+              </div>
+            </div>
+            <div class="fan-inline" aria-hidden="true"><div class="phone"><div class="phone-screen" data-screen="share"></div></div></div>
+          </li>
+          <li class="fan-step" data-fan-step>
+            <h3 class="fan-kicker d">Earn rewards</h3>
+            <div class="fan-detail">
+              <span class="fan-n" aria-hidden="true">03</span>
+              <div>
+                <h4>Every share and purchase earns you benefits</h4>
+                <p>Fans earn incentives as they invite friends and drive purchases, turning participation into tangible value.</p>
+              </div>
+            </div>
+            <div class="fan-inline" aria-hidden="true"><div class="phone"><div class="phone-screen" data-screen="earn"></div></div></div>
+          </li>
+          <li class="fan-step" data-fan-step>
+            <h3 class="fan-kicker d">Experience together</h3>
+            <div class="fan-detail">
+              <span class="fan-n" aria-hidden="true">04</span>
+              <div>
+                <h4>Show up and make memories</h4>
+                <p>From discovery to game day, FEVO brings your group together.</p>
+              </div>
+            </div>
+            <div class="fan-inline" aria-hidden="true"><div class="phone"><div class="phone-screen" data-screen="together"></div></div></div>
+          </li>
+        </ol>
+
+        <div class="fans-stage" aria-hidden="true">
+          <div class="phone" data-fan-phone>
+            <div class="phone-screen is-active" data-screen="buy"></div>
+            <div class="phone-screen" data-screen="share"></div>
+            <div class="phone-screen" data-screen="earn"></div>
+            <div class="phone-screen" data-screen="together"></div>
+          </div>
+          <p class="fans-caption">Illustrative fan screens</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="voices" id="voices">
+      <h2 class="d">Loved &amp; trusted</h2>
+      <div class="voices-grid" data-voices></div>
+    </section>
+
+    <section class="cases" id="cases">
+      <div class="cases-head">
+        <h2 class="d">Recent case studies</h2>
+        <a class="btn btn-ink" href="https://fevo.com/case-studies">
+          <span>View all</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+      <div class="cases-body">
+        <article class="case-feature" data-case-feature></article>
+        <ul class="case-list" data-case-list></ul>
+      </div>
+    </section>
+
+    <section class="outro" id="contact">
+      <div class="outro-main">
+        <h2 class="d">Step into the <em>FEVO</em> Experience</h2>
+        <div class="doors">
+          <div class="door door-biz">
+            <p class="door-kicker">Business inquiries</p>
+            <p class="door-title">Teams, venues, festivals and creators</p>
+            <a class="btn btn-ink" href="https://fevo.com/contact">
+              <span>Get in touch</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+          <div class="door door-fan">
+            <p class="door-kicker">Order support</p>
+            <p class="door-title">Bought tickets through FEVO?</p>
+            <a class="btn btn-ghost" href="https://fevo.com/order-support">
+              <span>Get help with an order</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="outro-disc" aria-hidden="true"><b>FE</b><b>VO</b></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-grid">
+      <address class="foot-addr">
+        <b>FEVO Inc</b>
+        <span>12 Little West 12th Street</span>
+        <span>New York, NY 10014</span>
+      </address>
+      <nav class="foot-col" aria-label="Explore">
+        <h2>Explore</h2>
+        <ul data-explore></ul>
+      </nav>
+      <div class="foot-col">
+        <h2>Connect</h2>
+        <ul class="foot-social">
+          <li><a href="https://www.instagram.com/hellofevo" aria-label="FEVO on Instagram"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg><span>Instagram</span></a></li>
+          <li><a href="https://www.linkedin.com/company/fevo/" aria-label="FEVO on LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg><span>LinkedIn</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <ul class="foot-legal" data-legal></ul>
+    <p class="foot-copy"><span>Copyright © FEVO inc. 2026</span><span>Concept redesign mockup. Content from fevo.com.</span></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

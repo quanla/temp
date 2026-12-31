@@ -1,0 +1,87 @@
+/* Trang Dự án. */
+
+.projects-y5g {
+  > .wrap {
+    display: grid;
+    gap: clamp(28px, 4vw, 52px);
+    padding-bottom: var(--sec-y);
+  }
+
+  /* ---------- số liệu ---------- */
+  > .wrap > .figures {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-lg);
+    background: var(--card);
+
+    > li { display: grid; gap: 4px; padding: clamp(16px, 2vw, 24px) clamp(16px, 2.4vw, 30px); border-right: 1px solid var(--line-2); }
+    > li:last-child { border-right: 0; }
+    > li > b { font: 700 clamp(26px, 3.2vw, 42px) / 1.05 var(--display); letter-spacing: -.03em; white-space: nowrap; }
+    > li > span { color: var(--ink-2); font-size: 14px; }
+
+    @media (max-width: 760px) {
+      grid-template-columns: 1fr 1fr;
+      > li:nth-child(2) { border-right: 0; }
+      > li:nth-child(-n + 2) { border-bottom: 1px solid var(--line-2); }
+    }
+  }
+
+  > .wrap > .split {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(24px, 4vw, 60px);
+
+    > .where { position: sticky; top: calc(var(--bar-h) + 30px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+    > .where > .lbl { color: var(--ink-3); font: 700 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+
+    > .main { display: grid; gap: 22px; min-width: 0; }
+    > .main > .fields { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    > .main > .results {
+      display: grid;
+      gap: 22px;
+
+      > .count { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 15px; }
+      > .count > b { font-weight: 600; }
+      > .count > a { display: inline-flex; align-items: center; gap: 4px; color: var(--sky-ink); font-size: 14px; font-weight: 600; }
+      > .count > a > .ico { width: 15px; height: 15px; }
+      > .count > a:hover { color: var(--ink); }
+
+      > .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 3vw, 40px) clamp(16px, 2vw, 26px); }
+      > .empty {
+        display: grid;
+        justify-items: center;
+        gap: 10px;
+        padding: clamp(40px, 7vw, 80px) 20px;
+        border: 1.5px dashed var(--line);
+        border-radius: var(--r-lg);
+        text-align: center;
+
+        > b { font: 600 22px/1.25 var(--display); }
+        > p { margin-bottom: 8px; color: var(--ink-2); }
+      }
+    }
+
+    @media (max-width: 1100px) {
+      > .main > .results > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      > .where { position: static; gap: 8px; }
+      > .main > .fields {
+        flex-wrap: nowrap;
+        margin-inline: calc(-1 * var(--gut));
+        padding-inline: var(--gut);
+        overflow-x: auto;
+        scrollbar-width: none;
+        &::-webkit-scrollbar { display: none; }
+      }
+    }
+    @media (max-width: 560px) {
+      > .main > .results > .grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  }
+}

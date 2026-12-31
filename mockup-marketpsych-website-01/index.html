@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3efe5">
+  <title>MarketPsych · Information into Intelligence (redesign mockup 01)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mp-seam-x7q">
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="mp-mark" viewBox="0 0 28 28">
+      <circle cx="14" cy="4" r="3"/>
+      <circle cx="20.4" cy="6.3" r="2.6"/>
+      <circle cx="23.8" cy="12.3" r="2.2"/>
+      <circle cx="22.7" cy="19" r="1.9"/>
+      <circle cx="17.4" cy="23.4" r="1.6"/>
+      <circle cx="10.6" cy="23.4" r="1.3"/>
+      <circle cx="5.3" cy="19" r="1.1"/>
+      <circle cx="4.2" cy="12.3" r=".9"/>
+      <circle cx="7.6" cy="6.3" r=".7"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar on-paper" data-bar>
+    <div class="bar-in">
+      <a class="brand" href="#top" aria-label="MarketPsych, home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#mp-mark"/></svg>
+        <span>MarketPsych</span>
+      </a>
+      <nav class="bar-nav" aria-label="Primary">
+        <div class="menu" data-menu="solutions">
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-solutions">
+            Solutions
+            <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+          </button>
+          <div class="menu-panel on-paper" id="menu-solutions" data-menu-solutions hidden></div>
+        </div>
+        <div class="menu" data-menu="products">
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-products">
+            Products
+            <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+          </button>
+          <div class="menu-panel on-paper" id="menu-products" data-menu-products hidden></div>
+        </div>
+        <a class="bar-link" href="#news">News</a>
+        <a class="bar-link" href="https://www.marketpsych.com/contact-us" target="_blank" rel="noopener">Contact Us</a>
+      </nav>
+      <div class="bar-tools">
+        <span class="bar-clock" data-clock aria-hidden="true"></span>
+        <button class="bar-search" type="button" data-open-palette aria-label="Search the site">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6L14 14"/></svg>
+          <span>Search</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <a class="btn is-ghost is-sm bar-explore" href="https://www.marketpsych.com/app" target="_blank" rel="noopener">Explore</a>
+        <a class="btn is-sm" href="https://www.marketpsych.com/contact-us" target="_blank" rel="noopener">Request demo</a>
+        <button class="bar-burger" type="button" data-open-palette aria-label="Open menu"><i></i><i></i></button>
+      </div>
+    </div>
+    <i class="bar-progress" aria-hidden="true"></i>
+  </header>
+
+  <main id="main">
+    <!-- HERO: one layer of content, painted twice. The seam decides which paint shows. -->
+    <section class="hero" id="top" data-seam="drag" data-seam-start="54">
+      <div class="seam-layer on-paper" data-seam-layer>
+        <div class="hero-in">
+          <p class="hero-sides" aria-hidden="true">
+            <span><b>Raw text</b> what the world publishes</span>
+            <span>what MarketPsych returns <b>Structured signal</b></span>
+          </p>
+          <p class="eyebrow">Financial analytics</p>
+          <h1>Information <em>into</em> Intelligence</h1>
+          <div class="hero-row">
+            <div class="hero-copy">
+              <p class="lede">Research and analytics that turn news, social media, filings, transcripts and other sources into market insight.</p>
+              <p class="hero-cta">
+                <a class="btn" href="https://www.marketpsych.com/contact-us" target="_blank" rel="noopener">Request demo</a>
+                <a class="btn is-ghost" href="https://www.marketpsych.com/contact-us" target="_blank" rel="noopener">Contact us</a>
+              </p>
+            </div>
+            <div class="readout">
+              <dl class="readout-stats only-raw">
+                <div><dt>Sources in the pool</dt><dd>300,000</dd></div>
+                <div><dt>Languages</dt><dd>28</dd></div>
+                <div><dt>Countries</dt><dd>130+</dd></div>
+              </dl>
+              <dl class="readout-stats only-intel">
+                <div><dt>Topics detected</dt><dd>8,000+</dd></div>
+                <div><dt>Event types</dt><dd>4,000+</dd></div>
+                <div><dt>Scores published</dt><dd>500+</dd></div>
+              </dl>
+              <p class="readout-cap only-raw">News · social media · filings · transcripts · more</p>
+              <p class="readout-cap only-intel">
+                <span class="key is-entity">entity</span>
+                <span class="key is-event">event</span>
+                <span class="key is-pos">positive</span>
+                <span class="key is-neg">negative</span>
+              </p>
+            </div>
+          </div>
+          <div class="stream" data-stream>
+            <p class="stream-head"><span>Time (UTC)</span><span>Source</span><span>Text</span><span>Sentiment</span></p>
+            <div class="stream-rows" data-stream-rows></div>
+          </div>
+          <p class="hero-note">Illustrative feed. Companies and headlines are fictional.</p>
+        </div>
+      </div>
+      <div class="seam-handle" data-seam-handle role="slider" tabindex="0" aria-label="Seam between raw text and structured signal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="54">
+        <span class="seam-knob">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l-5 5 5 5M13 5l5 5-5 5"/></svg>
+        </span>
+        <span class="seam-tip">Drag</span>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process on-paper" id="process">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">Our process</p>
+          <h2>From ingestion to <em>execution.</em></h2>
+        </header>
+        <div class="steps" data-steps data-reveal>
+          <div class="steps-tabs" role="tablist" aria-label="Process steps" data-steps-tabs></div>
+          <div class="stage on-night is-tagged" data-steps-stage></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERS AND CLIENTS -->
+    <section class="proof on-night" id="proof">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">Partners and clients</p>
+          <h2>Trusted by leading <em>financial institutions.</em></h2>
+        </header>
+        <div class="proof-grid">
+          <div class="partner" data-reveal>
+            <p class="kicker">Strategic partnerships</p>
+            <p class="partner-name">LSEG</p>
+            <p class="kicker">and its brands</p>
+            <p class="partner-brands"><span>FTSE Russell</span><span>StarMine</span></p>
+            <button class="btn is-ghost" type="button" data-open-video>
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>
+              Watch video
+            </button>
+          </div>
+          <div class="clients" data-reveal>
+            <p class="kicker">Clients</p>
+            <p class="clients-count"><b>29</b><span>countries</span></p>
+            <p class="clients-text">Adopted by <mark>global banks</mark>, <mark>top quant funds</mark>, <mark>sovereign wealth and pension managers</mark>, <mark>index providers</mark>, <mark>regulators</mark> and <mark>leading universities</mark>.</p>
+            <p class="clients-also">Also powering the global <b>Yahoo! Finance</b> websites and the <b>iPhone Stocks App</b>.</p>
+          </div>
+        </div>
+        <div class="voices" data-voices data-reveal></div>
+      </div>
+    </section>
+
+    <!-- SOLUTIONS -->
+    <section class="solutions on-paper" id="solutions">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">Solutions</p>
+          <h2>Solutions for <em>financial workflows</em></h2>
+        </header>
+        <div class="sol-grid" data-solutions data-reveal></div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products on-paper" id="products">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="eyebrow">Product suite</p>
+          <h2>Financial <em>data products</em></h2>
+        </header>
+        <div class="prod-list" data-products data-reveal></div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="caps on-night" id="capabilities">
+      <div class="wrap">
+        <header class="sec-head is-split" data-reveal>
+          <p class="eyebrow">Our capabilities</p>
+          <h2>Built on three decades of <em>structured signal.</em></h2>
+          <p class="sec-sub">Built and run in house, from source to score.</p>
+        </header>
+        <div class="cap-list" data-caps></div>
+      </div>
+    </section>
+
+    <!-- VISION -->
+    <section class="vision on-amber" id="vision">
+      <div class="wrap">
+        <p class="eyebrow">Our vision</p>
+        <p class="vision-line" data-reveal>We help investors <span>see what others miss,</span> <span>recognize what’s changing,</span> and <span>make better decisions.</span></p>
+        <figure class="vision-note" data-reveal>
+          <span class="avatar" aria-hidden="true">RP</span>
+          <p>Markets, in Richard Peterson’s view, are biological systems: they move on what investors believe, expect and fear. That psychology sits inside the information flow, in the themes, sentiments and narratives that drive decisions. MarketPsych measures those intangibles so clients can see more clearly.</p>
+          <figcaption><b>Richard Peterson</b> Founder &amp; CEO, MarketPsych</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section class="news on-paper" id="news">
+      <div class="wrap">
+        <header class="sec-head is-split" data-reveal>
+          <p class="eyebrow">News &amp; updates</p>
+          <h2>What’s happening <em>at MarketPsych.</em></h2>
+          <a class="more" href="https://www.marketpsych.com/blog" target="_blank" rel="noopener">View all posts <i>→</i></a>
+        </header>
+        <div class="front" data-news data-reveal></div>
+      </div>
+    </section>
+
+    <!-- CTA: the seam follows the pointer -->
+    <section class="cta" id="contact" data-seam="follow" data-seam-start="50">
+      <div class="seam-layer on-paper" data-seam-layer>
+        <div class="wrap cta-in">
+          <h2>Make your next investment decision <em>more informed.</em></h2>
+          <p class="cta-actions">
+            <a class="btn" href="https://www.marketpsych.com/contact-us" target="_blank" rel="noopener">Request demo</a>
+            <a class="btn is-ghost" href="https://www.marketpsych.com/contact-us" target="_blank" rel="noopener">Contact us</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot on-night">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a class="brand" href="#top" aria-label="MarketPsych, back to top">
+            <svg class="brand-mark" aria-hidden="true"><use href="#mp-mark"/></svg>
+            <span>MarketPsych</span>
+          </a>
+          <p>Financial intelligence powered by AI, data, and behavioral insights.</p>
+        </div>
+        <nav class="foot-col" aria-label="Products">
+          <h4>Products</h4>
+          <ul data-foot="products"></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Solutions">
+          <h4>Solutions</h4>
+          <ul data-foot="solutions"></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Company">
+          <h4>Company</h4>
+          <ul data-foot="company"></ul>
+        </nav>
+      </div>
+      <p class="foot-word" aria-hidden="true">Market<em>Psych</em></p>
+      <div class="foot-base">
+        <span>© MarketPsych 2026</span>
+        <ul data-foot="legal"></ul>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="palette on-paper" data-palette aria-label="Search MarketPsych">
+    <div class="palette-field">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6L14 14"/></svg>
+      <input type="text" placeholder="Search solutions, products, posts…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" data-palette-input>
+      <kbd>esc</kbd>
+    </div>
+    <ul class="palette-list" id="palette-list" role="listbox" data-palette-list></ul>
+    <p class="palette-hint"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span></p>
+  </dialog>
+
+  <dialog class="video on-night" data-video aria-label="LSEG and MarketPsych video">
+    <div class="video-frame">
+      <span class="video-play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></span>
+      <p>Video placeholder</p>
+      <small>The partnership film from the live site plays here.</small>
+    </div>
+    <button class="video-close" type="button" data-close-video aria-label="Close video">Close</button>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

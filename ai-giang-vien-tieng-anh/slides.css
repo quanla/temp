@@ -1,0 +1,128 @@
+.lecture-qvn {
+    margin: 0;
+    background: #092c30;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    display: grid;
+    min-height: 100dvh;
+    place-content: center;
+    color: #073d40;
+    > main {
+        width: min(100vw, calc((100dvh - 52px) * 16 / 9));
+        container-type: inline-size;
+        > section {
+            --accent: #b23d10;
+            background: #fff7e6;
+            box-sizing: border-box;
+            height: 56.25cqw;
+            padding: 5cqw 7cqw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2.6cqw;
+            font-size: 2.12cqw;
+            line-height: 1.42;
+            &[hidden] { display: none; }
+            &.mint { background: #d8eee3; }
+            &.dark { background: #074448; color: #fff7e6; --accent: #ffab71; }
+            &.cover {
+                padding: 0;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0;
+                align-items: center;
+                > div {
+                    padding: 0 5cqw;
+                    > h1 { font-size: 5.1cqw; line-height: 1.1; letter-spacing: -.045em; margin: 2.5cqw 0; text-wrap: balance; }
+                    > p { margin: 0; }
+                }
+                > img { width: 100%; height: 56.25cqw; object-fit: cover; }
+                &[hidden] { display: none; }
+            }
+            > h2 { margin: 0; font-size: 3.82cqw; line-height: 1.16; letter-spacing: -.04em; }
+            > small, > div > small { font-size: 1.55cqw; color: var(--accent); font-weight: 600; }
+            > p { margin: 0; text-wrap: pretty; }
+            > a { color: inherit; font-size: 1.5cqw; text-underline-offset: .23em; }
+            > blockquote { margin: 0; color: var(--accent); font-weight: 600; font-size: 3.12cqw; line-height: 1.23; letter-spacing: -.023em; text-wrap: pretty; }
+            > table {
+                border-collapse: collapse;
+                font-size: 1.96cqw;
+                line-height: 1.34;
+                > tbody > tr {
+                    border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+                    > th, > td { padding: 1.23cqw 0; text-align: left; }
+                    > th { width: 23%; color: var(--accent); }
+                }
+                &.allocation > tbody > tr {
+                    > th { width: 10%; }
+                    > td:last-child { width: 35%; }
+                    > td > meter {
+                        width: 100%;
+                        height: 2.6cqw;
+                        &::-webkit-meter-bar { background: #ede6d6; border: none; border-radius: 0; }
+                        &::-webkit-meter-optimum-value { background: #08746a; }
+                    }
+                }
+            }
+        }
+    }
+    > nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 52px;
+        color: #fff7e6;
+        font-size: 15px;
+        > output { font-variant-numeric: tabular-nums; }
+        > button {
+            color: inherit;
+            background: transparent;
+            border: none;
+            padding: 0 16px;
+            height: 44px;
+            font-size: 23px;
+            cursor: pointer;
+            &:last-child { font-size: 15px; }
+            &:disabled { opacity: .36; cursor: default; }
+            &:enabled:hover { color: #ffab71; }
+        }
+    }
+    &:fullscreen {
+        > main { width: min(100vw, 177.777dvh); }
+        > nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); background: #092c30; opacity: 0; white-space: nowrap; }
+        > nav:is(:hover,:focus-within) { opacity: 1; }
+    }
+}
+@media screen and (max-aspect-ratio: 4/5) {
+    .lecture-qvn:not(:fullscreen) {
+        place-content: start center;
+        > main > section:not([hidden]) {
+            height: auto;
+            min-height: calc(100dvh - 52px);
+            font-size: 4.55cqw;
+            gap: 5cqw;
+            > small, > div > small, > a { font-size: 3.7cqw; }
+            > h2, > div > h1 { font-size: 7.8cqw; }
+            > blockquote { font-size: 5.8cqw; }
+            > table { font-size: 4cqw; }
+            > table > tbody > tr > th { padding: 3cqw 3cqw 3cqw 0; }
+            &.cover { display: flex; padding-top: 6cqw; justify-content: space-between; }
+            > img { height: 94cqw; }
+        }
+        > nav { position: sticky; bottom: 0; background: #092c30; }
+    }
+}
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+    .lecture-qvn {
+        display: block;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+        > main {
+            width: 1280px;
+            > section { break-inside: avoid; break-after: page; }
+            > section[hidden] { display: flex; }
+            > section.cover[hidden] { display: grid; }
+        }
+        > nav { display: none; }
+    }
+}

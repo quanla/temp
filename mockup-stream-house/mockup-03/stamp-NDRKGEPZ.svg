@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 120 120" fill="none" stroke="#ac3923">
+  <defs>
+    <path id="top" d="M-42 0a42 42 0 0 1 84 0"/>
+    <path id="base" d="M-50 0a50 50 0 0 0 100 0"/>
+  </defs>
+  <circle r="56" stroke-width="2.3"/><circle r="53"/><circle r="37" stroke-width="1.5"/>
+  <g font-family="Georgia,serif" font-size="12" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="#ac3923" stroke="none">
+    <text><textPath href="#top" startOffset="50%">SÓC SƠN</textPath></text>
+    <text><textPath href="#base" startOffset="50%">HÀ NỘI</textPath></text>
+    <text x="-45" y="5">★</text><text x="45" y="5">★</text>
+  </g>
+  <g stroke-width="1.65" stroke-linejoin="round">
+    <circle cx="9" cy="-15" r="6" fill="#ac3923"/>
+    <path d="M-34 5l10-8 4 2 9-12L8 6M1-1l7-5 4 2 9-6L34 4M-28 6l11-5 5 2 3-4L3 7M-11-13l-2 6-7 7M21-10l-3 7-8 7M-31 8H31M-23 12Q-12 9-4 12t19 0l12-1M-20 16q10-2 16 0t17 0l8-1M-16 20h13m7 2h11M-7 26H4"/>
+    <path d="M-19-19q5-1 7 3 2-6 6-6m1-5q2 0 4 2 2-3 5-3"/>
+  </g>
+</svg>

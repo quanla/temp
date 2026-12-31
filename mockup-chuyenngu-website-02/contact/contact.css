@@ -1,0 +1,142 @@
+.contact-page-p7d {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sec-y);
+  padding-top: clamp(24px, 3vw, 40px);
+
+  /* ---------- Ba cách liên hệ ---------- */
+  > .ways {
+    display: grid;
+    grid-template-columns: minmax(0, 1.500fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    > .way {
+      position: relative;
+      display: grid;
+      align-content: start;
+      justify-items: start;
+      gap: 14px;
+      padding: clamp(22px, 2.600vw, 34px);
+      overflow: hidden;
+      border-radius: var(--r-lg);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      transition: opacity .7s var(--ease), transform .4s var(--ease);
+
+      > .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font: 500 12px/1 var(--mono);
+        letter-spacing: .09em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+
+        > .icon { width: 18px; height: 18px; color: var(--blue); }
+      }
+
+      > b { overflow-wrap: anywhere; }
+
+      > .go {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 12px;
+        color: var(--blue);
+        font-weight: 600;
+        font-size: 14.500px;
+
+        > .icon { width: 18px; height: 18px; transition: transform .25s var(--ease); }
+      }
+
+      &.is-in:hover { transform: translateY(-4px); }
+      &:hover > .go > .icon { transform: translateX(4px); }
+
+      &.is-map {
+        grid-row: 1 / -1;
+        align-content: end;
+        min-height: clamp(320px, 34vw, 460px);
+        background: radial-gradient(110% 130% at 0% 0%, var(--blue), var(--navy-900) 60%, var(--navy-950));
+        color: #fff;
+
+        > :not(.ribbons-w6j) { position: relative; }
+        > .kicker { color: var(--on-dark-2); }
+        > .kicker > .icon { color: var(--gold); }
+        > b { max-width: 16ch; }
+        > .go { margin-top: 0; color: var(--gold); }
+      }
+    }
+
+    @media (max-width: 820px) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+
+      > .way.is-map { grid-row: auto; }
+      > .way.is-map > .ribbons-w6j { opacity: .4; }
+    }
+  }
+
+  /* ---------- Một cửa ---------- */
+  > .desk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 24px clamp(24px, 4vw, 64px);
+    padding: clamp(28px, 4vw, 60px);
+    border-radius: var(--r-xl);
+    background: var(--navy-900);
+    color: var(--on-dark);
+
+    > .copy {
+      display: grid;
+      gap: 16px;
+
+      > .eyebrow { color: var(--on-dark-2); }
+      > .eyebrow > b { background: var(--gold); color: var(--navy-950); }
+      > p:last-child { max-width: 56ch; color: var(--on-dark-2); }
+    }
+
+    > .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 899px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- Liên kết ---------- */
+  > .links > ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+
+    > li > a {
+      position: relative;
+      display: grid;
+      align-content: space-between;
+      gap: 28px;
+      height: 100%;
+      min-height: 170px;
+      padding: 22px;
+      border-radius: var(--r-lg);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      transition: background .3s, color .3s;
+
+      > b { color: var(--blue); font: 800 26px/1.1 var(--display); letter-spacing: -.03em; transition: color .3s; }
+      > span { font-weight: 600; font-size: 14.500px; line-height: 1.4; }
+      > .icon { position: absolute; top: 20px; right: 20px; color: var(--ink-3); transition: color .3s; }
+
+      &:hover {
+        background: var(--navy-900);
+        color: #fff;
+
+        > b, > .icon { color: var(--gold); }
+      }
+    }
+
+    @media (max-width: 899px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 480px) { grid-template-columns: minmax(0, 1fr); }
+  }
+}

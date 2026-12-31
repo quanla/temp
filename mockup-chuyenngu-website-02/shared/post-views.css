@@ -1,0 +1,181 @@
+/* Ảnh bìa bài viết. Khi không có ảnh (hoặc ảnh lỗi) thì hiện nền navy với ký hiệu chuyên mục. */
+.cover-f5t {
+  --tone: var(--blue);
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r-md);
+  background: var(--navy-900);
+
+  > .ph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(80% 110% at 100% 0%, color-mix(in srgb, var(--tone) 70%, transparent), transparent 64%),
+      linear-gradient(140deg, var(--navy-700), var(--navy-950));
+    color: #fff;
+    font: 800 clamp(40px, 5vw, 68px)/1 var(--display);
+    letter-spacing: -.04em;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: -12%;
+      right: -12%;
+      bottom: 16%;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--tone);
+      transform: rotate(-7deg);
+    }
+  }
+
+  > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s var(--ease);
+  }
+
+  &.is-broken > img { display: none; }
+}
+
+.post-card-v8n {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+
+  > .text {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+
+    > .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+
+      > time { font: 500 12px/1 var(--mono); color: var(--ink-3); }
+    }
+
+    > .title {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      font: 700 19px/1.32 var(--display);
+      letter-spacing: -.012em;
+      transition: color .2s;
+    }
+
+    > .excerpt {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      color: var(--ink-2);
+      font-size: 14.500px;
+      line-height: 1.6;
+    }
+  }
+
+  &:hover > .cover-f5t > img { transform: scale(1.05); }
+  &:hover > .text > .title { color: var(--blue); }
+
+  &.is-wide {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+
+    > .cover-f5t { flex: 0 0 clamp(108px, 36%, 200px); }
+    > .text > .title { font-size: 17px; }
+    > .text > .excerpt { display: none; }
+  }
+
+  &.is-feature {
+    position: relative;
+    justify-content: flex-end;
+    min-height: clamp(380px, 44vw, 560px);
+    padding: clamp(20px, 3vw, 40px);
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    isolation: isolate;
+    color: #fff;
+
+    > .cover-f5t {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      aspect-ratio: auto;
+      border-radius: 0;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(2, 10, 38, .05) 25%, rgba(2, 10, 38, .94) 92%);
+      }
+    }
+
+    > .text {
+      max-width: 44ch;
+
+      > .meta {
+        justify-content: flex-start;
+
+        > .tag, > time { color: var(--on-dark-2); }
+      }
+
+      > .title { font-size: clamp(24px, 3vw, 38px); line-height: 1.16; letter-spacing: -.024em; }
+      > .excerpt { color: var(--on-dark-2); }
+    }
+
+    &:hover > .text > .title { color: var(--gold); }
+  }
+}
+
+.post-row-q2d {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 2px;
+  border-bottom: 1px solid var(--line);
+
+  > time {
+    display: grid;
+    gap: 3px;
+
+    > b { font: 800 30px/1 var(--display); letter-spacing: -.03em; }
+    > span { font: 500 10.500px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+  }
+
+  > .text {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+
+    > .title {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      font: 600 15.500px/1.42 var(--text);
+      transition: color .2s;
+    }
+  }
+
+  > .icon { color: var(--ink-3); transition: transform .25s var(--ease), color .25s; }
+
+  &:hover > .icon { transform: translateX(4px); color: var(--orange-600); }
+  &:hover > .text > .title { color: var(--blue); }
+}

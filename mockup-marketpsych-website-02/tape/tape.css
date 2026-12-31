@@ -1,0 +1,163 @@
+/* The mood tape instrument. --x is the cursor position, set by tape.js; --tape-img is set at boot. */
+.tape-z9h {
+  --x: 100%;
+
+  > .meta {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-bottom: 12px;
+
+    > .label { color: var(--fg-2); }
+
+    > .scale {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 500 11px var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--fg-2);
+      white-space: nowrap;
+
+      > i {
+        width: clamp(64px, 10vw, 140px);
+        height: 8px;
+        background: var(--scale);
+      }
+    }
+  }
+
+  > .eras {
+    position: relative;
+    height: 24px;
+
+    > li {
+      position: absolute;
+      bottom: 0;
+      left: var(--x);
+      padding: 0 0 8px 7px;
+      border-left: 1px solid var(--fg-2);
+      font-stretch: 112%;
+      font-weight: 600;
+      font-size: 10px;
+      line-height: 1;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--fg-2);
+    }
+  }
+
+  > .strip {
+    position: relative;
+    height: clamp(112px, 14vw, 184px);
+    cursor: crosshair;
+    touch-action: pan-y;
+
+    &:focus-visible { outline-offset: -3px; }
+
+    > .paint {
+      position: absolute;
+      inset: 0;
+      background: var(--tape-img) 0 0 / 100% 100% no-repeat;
+      image-rendering: pixelated;
+      animation: tape-draw 1.8s var(--ease) .15s both;
+    }
+
+    > .cursor {
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      left: var(--x);
+      width: 0;
+      border-left: 2px solid #fff;
+      pointer-events: none;
+
+      > .readout {
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        display: grid;
+        gap: 4px;
+        padding: 10px 14px 12px;
+        background: var(--ink);
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, .28);
+        color: #fff;
+        white-space: nowrap;
+        translate: 0 -50%;
+
+        > .when {
+          font: 500 10.5px var(--mono);
+          letter-spacing: .08em;
+          text-transform: uppercase;
+          color: var(--mute-ink);
+        }
+
+        > .what {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          font-stretch: 62%;
+          font-weight: 800;
+          font-size: 34px;
+          line-height: .9;
+          text-transform: uppercase;
+
+          > i {
+            width: 12px;
+            height: 24px;
+            background: var(--c);
+          }
+
+          > .value { font-variant-numeric: tabular-nums; }
+          > .word { color: var(--mute-ink); }
+        }
+      }
+
+      &.is-flip > .readout {
+        right: 12px;
+        left: auto;
+      }
+    }
+  }
+
+  > .axis {
+    position: relative;
+    height: 32px;
+    border-top: 1px solid var(--line);
+
+    > li {
+      position: absolute;
+      top: 0;
+      left: var(--x);
+      padding: 9px 0 0 7px;
+      border-left: 1px solid var(--line);
+      font: 400 11px/1 var(--mono);
+      color: var(--fg-2);
+    }
+  }
+
+  > .note {
+    padding: 4px 0 18px;
+    font: 400 11px/1.5 var(--mono);
+    color: var(--fg-2);
+  }
+
+  @media (max-width: 900px) {
+    > .meta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    > .eras { display: none; }
+    /* Every other year tick, so labels do not collide on a phone. */
+    > .axis > li:nth-child(even) { display: none; }
+    > .strip > .cursor > .readout > .what { font-size: 26px; }
+  }
+}
+
+@keyframes tape-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}

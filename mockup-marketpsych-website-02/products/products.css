@@ -1,0 +1,140 @@
+/* Product rows on ink. A row turns gold on hover. */
+.prod-v9n {
+  padding-block: var(--sec-y) clamp(48px, 6vw, 88px);
+
+  > .wrap > .rows {
+    > li { border-bottom: 1px solid var(--rule-ink); }
+
+    > li > .row {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+      align-items: center;
+      gap: 12px 32px;
+      padding: 22px 16px;
+      transition: background-color .2s, color .2s;
+
+      > .n {
+        font: 500 12px var(--mono);
+        color: var(--gold);
+      }
+
+      > .name {
+        display: grid;
+        gap: 6px;
+
+        > small { color: var(--mute-ink); }
+
+        > strong {
+          font-stretch: 62%;
+          font-weight: 800;
+          font-size: clamp(38px, 4.6vw, 68px);
+          line-height: .9;
+          text-transform: uppercase;
+        }
+      }
+
+      > .text {
+        font-size: 15.5px;
+        line-height: 1.42;
+        color: rgba(255, 255, 255, .8);
+      }
+
+      > .go {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        font-stretch: 112%;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: .1em;
+        text-align: right;
+        text-transform: uppercase;
+
+        > .ico { transition: translate .25s var(--ease); }
+      }
+
+      &:hover,
+      &:focus-visible {
+        background: var(--gold);
+        color: var(--ink);
+
+        > .n,
+        > .text,
+        > .name > small { color: var(--ink); }
+        > .go > .ico { translate: 5px 0; }
+      }
+      &:focus-visible { outline-offset: -5px; }
+    }
+  }
+
+  > .wrap > .also {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 16px 40px;
+    padding-top: 28px;
+
+    > .label {
+      grid-column: 1 / -1;
+      color: var(--mute-ink);
+    }
+
+    > ul {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px 28px;
+
+      > li > a {
+        display: grid;
+        gap: 4px;
+        padding-left: 12px;
+        border-left: 2px solid var(--rule-ink);
+        transition: border-color .2s;
+
+        > b {
+          font-weight: 700;
+          font-size: 15.5px;
+          line-height: 1.25;
+        }
+
+        > span {
+          font-size: 13.5px;
+          line-height: 1.38;
+          color: var(--mute-ink);
+        }
+
+        &:hover {
+          border-color: var(--gold);
+
+          > b { color: var(--gold); }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 1000px) {
+    > .wrap > .rows > li > .row {
+      grid-template-columns: 36px minmax(0, 1fr);
+
+      > .text,
+      > .go { grid-column: 2; }
+      > .go {
+        justify-content: flex-start;
+        text-align: left;
+      }
+    }
+
+    > .wrap > .also {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+
+      > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  }
+
+  @media (max-width: 560px) {
+    > .wrap > .rows > li > .row { padding-inline: 0; }
+    > .wrap > .also > ul { grid-template-columns: minmax(0, 1fr); }
+  }
+}

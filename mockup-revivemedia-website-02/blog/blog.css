@@ -1,0 +1,94 @@
+/* Blog index. */
+
+.blog-l7f {
+  > .featured > .wrap > .feature {
+    display: grid;
+    justify-items: start;
+    gap: 14px;
+    padding: clamp(24px, 5vw, 64px);
+    border-radius: 24px;
+    background:
+      radial-gradient(rgba(255, 255, 255, .1) 1px, transparent 1.3px) 0 0 / 12px 12px,
+      var(--lcd);
+    color: var(--lcd-ink);
+    box-shadow: inset 0 -6px 0 var(--brand);
+    text-decoration: none;
+
+    > .label { color: var(--c-display); }
+    > b {
+      max-width: 14ch;
+      font-size: clamp(36px, 6vw, 84px);
+      font-weight: 800;
+      font-stretch: 122%;
+      line-height: .96;
+      letter-spacing: -.03em;
+    }
+    > .text {
+      color: var(--lcd-dim);
+      font-size: clamp(18px, 2vw, 24px);
+    }
+    > .btn { margin-top: 12px; }
+    &:hover > .btn { background: #fff; }
+  }
+
+  > .more > .split > [data-posts] { gap: 20px; }
+  > .more > .split > [data-posts] > .posts {
+    display: grid;
+    border-bottom: 1px solid var(--rule-2);
+  }
+  > .more > .split > [data-posts] > .posts > li > a {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto 20px;
+    align-items: center;
+    gap: 6px 16px;
+    padding-block: 18px;
+    border-top: 1px solid var(--rule-2);
+    text-decoration: none;
+    transition: padding .15s, background-color .15s;
+
+    > .label { color: var(--ink-3); }
+    > b {
+      font-size: clamp(18px, 1.9vw, 23px);
+      font-stretch: 110%;
+      line-height: 1.2;
+      letter-spacing: -.01em;
+      text-wrap: balance;
+    }
+    > .cat {
+      grid-column: 2;
+      color: var(--brand);
+    }
+    > .time {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      grid-row: 1;
+      grid-column: 3;
+    }
+    > .time > .icon {
+      width: 13px;
+      height: 13px;
+    }
+    > .icon {
+      grid-row: 1;
+      grid-column: 4;
+      width: 20px;
+      height: 20px;
+      transition: transform .15s;
+    }
+    &:hover {
+      padding-inline: 12px;
+      background: var(--paper);
+    }
+    &:hover > .icon { transform: translate(2px, -2px); }
+  }
+
+  @media (max-width: 560px) {
+    > .more > .split > [data-posts] > .posts > li > a { grid-template-columns: 28px minmax(0, 1fr) 20px; }
+    > .more > .split > [data-posts] > .posts > li > a > .time {
+      grid-row: auto;
+      grid-column: 2;
+    }
+    > .more > .split > [data-posts] > .posts > li > a > .icon { grid-column: 3; }
+  }
+}

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#120d0a">
+<title>Bowstring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a warm, tactile instrument, not a dashboard
+   IDEA: the screen IS a violin: ebony fingerboard, varnished spruce where the bow goes
+   PICTURE: the whole screen is the playable instrument; strings shimmer when they sound
+   COLOUR and TYPE: ebony #120d0a, varnish amber #9a5a22, string silver, rosin gold #f2c14e; Fraunces + Inter
+   LAYOUT: thin top bar, the rest is instrument; landscape lays neck and bow side by side, portrait stacks them */
+:root{color-scheme:dark;--eb:#120d0a;--ink:#f4ead9;--dim:#b9a78f;--gold:#f2c14e;--panel:#1d1511}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--eb);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button,select,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{position:fixed;inset:0 0 auto 0;height:52px;display:flex;align-items:center;gap:8px;padding:0 10px;background:linear-gradient(#1d1511,#140e0b);border-bottom:1px solid #2c211a;z-index:2}
+.logo{font:600 20px/1 Fraunces,Georgia,serif;letter-spacing:.2px;margin-right:4px;white-space:nowrap}
+.inst{display:flex;gap:2px;background:#0d0907;border-radius:10px;padding:3px;overflow-x:auto;scrollbar-width:none}
+.inst button{border:0;background:none;padding:7px 10px;border-radius:8px;font-size:14px;color:var(--dim);min-height:36px;white-space:nowrap}
+.inst button[aria-pressed=true]{background:#3a2a1f;color:var(--ink)}
+.note{margin-left:auto;font:600 18px/1 Fraunces,Georgia,serif;color:var(--gold);min-width:64px;text-align:right;white-space:nowrap}
+.note small{font:400 12px Inter,sans-serif;color:var(--dim);margin-left:3px}
+.gear{border:0;background:#2a1f18;width:44px;height:40px;border-radius:10px;font-size:20px;flex:none}
+.gear:focus-visible,.inst button:focus-visible{outline:2px solid var(--gold)}
+@media(max-width:430px){.logo{display:none}.inst button{padding:7px 8px}}
+#cv{position:fixed;left:0;right:0;top:52px;bottom:0;width:100%;height:calc(100% - 52px);touch-action:none;display:block}
+</style>
+<header class="bar">
+  <div class="logo">Bowstring</div>
+  <div class="inst" id="inst" role="group" aria-label="Instrument"></div>
+  <div class="note" id="note">–</div>
+  <button class="gear" id="gearBtn" aria-label="Settings">⚙︎</button>
+</header>
+<canvas id="cv"></canvas>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgba(5,3,2,.6);display:none;z-index:5;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.card{background:var(--panel);width:min(560px,100%);max-height:86%;overflow:auto;border-radius:18px 18px 0 0;padding:18px 20px 26px;border-top:1px solid #3a2a1f}
+.card h2{font:600 24px/1.1 Fraunces,Georgia,serif;margin:0 0 12px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #2c211a}
+.row label{font-size:15px}.row output{font-size:13px;color:var(--dim);text-align:right}
+.row input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+.seg{display:flex;gap:4px;grid-column:2/4;flex-wrap:wrap}
+.seg button{border:1px solid #3a2a1f;background:#140e0b;border-radius:8px;padding:8px 12px;min-height:40px;font-size:14px}
+.seg button[aria-pressed=true]{background:#3a2a1f;border-color:var(--gold)}
+.hint{font-size:13px;color:var(--dim);margin:14px 0 0}
+.done{margin-top:16px;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--gold);color:#1b120b;font-weight:600}
+</style>
+<div class="sheet" id="sheet">
+  <div class="card" role="dialog" aria-label="Settings">
+    <h2>Settings</h2>
+    <div class="row"><label>Note assist</label><div class="seg" data-k="snap"><button data-v="0">Free</button><button data-v="1">Snap to notes</button></div></div>
+    <div class="row"><label>Neck range</label><div class="seg" data-k="range"><button data-v="12">1 octave</button><button data-v="17">17 notes</button><button data-v="24">2 octaves</button></div></div>
+    <div class="row"><label>Note names</label><div class="seg" data-k="names"><button data-v="1">Show</button><button data-v="0">Hide</button></div></div>
+    <div class="row"><label>Hand</label><div class="seg" data-k="left"><button data-v="0">Right-handed</button><button data-v="1">Left-handed (mirrored)</button></div></div>
+    <div class="row"><label for="s_press">Bow pressure</label><input type="range" id="s_press" data-k="press" min="0" max="1" step="0.01"><output></output></div>
+    <div class="row"><label for="s_pos">Bow position</label><input type="range" id="s_pos" data-k="pos" min="0.06" max="0.3" step="0.005"><output></output></div>
+    <div class="row"><label for="s_sens">Bow sensitivity</label><input type="range" id="s_sens" data-k="sens" min="0.4" max="2.5" step="0.05"><output></output></div>
+    <div class="row"><label for="s_rev">Room</label><input type="range" id="s_rev" data-k="rev" min="0" max="1" step="0.01"><output></output></div>
+    <div class="row"><label for="s_vol">Volume</label><input type="range" id="s_vol" data-k="vol" min="0" max="1" step="0.01"><output></output></div>
+    <p class="hint">Bow position: low = near the bridge (bright, glassy), high = over the fingerboard (soft, flutey). If your phone reports finger size, pressing flatter digs the bow in harder.</p>
+    <button class="done" id="doneBtn">Back to playing</button>
+  </div>
+</div>
+
+<style>
+.start{position:fixed;inset:0;z-index:9;background:radial-gradient(120% 80% at 50% 30%,#3b2414,#120d0a 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:18px}
+.start h1{font:600 clamp(40px,11vw,64px)/1.05 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
+.start ol{margin:0;padding:0;list-style:none;max-width:420px;text-align:left;display:grid;gap:12px}
+.start li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;color:var(--dim)}
+.start li b{color:var(--ink);font-weight:600}
+.start li span.i{width:34px;height:34px;border-radius:50%;background:#2a1c13;border:1px solid #5a3b22;display:grid;place-items:center;color:var(--gold);font-weight:600}
+.go{border:0;background:var(--gold);color:#1b120b;font-weight:600;font-size:18px;padding:16px 40px;border-radius:40px;min-height:56px;box-shadow:0 8px 30px rgba(242,193,78,.25)}
+.start p{font-size:13px;color:var(--dim);margin:0}
+</style>
+<div class="start" id="start">
+  <h1>Bowstring</h1>
+  <ol>
+    <li><span class="i">1</span><div><b>Right hand: swipe the wooden board</b> up and down or side to side. That is your bow: faster means louder.</div></li>
+    <li><span class="i">2</span><div><b>Left hand: press one of the four strings</b>. The bow plays that string. Slide down to go higher. Lift and the note stays; touch the very top for the open string again. Wiggle for vibrato.</div></li>
+    <li><span class="i">3</span><div><b>Tap</b> the board for pizzicato. Hold two strings at once for double stops.</div></li>
+  </ol>
+  <button class="go" id="goBtn">Tap to play</button>
+  <p>Hold your phone upright like a violin neck. Turn off silent mode if you hear nothing.</p>
+</div>
+
+<script>
+class BowEngine {
+  constructor(sr) {
+    this.sr = sr; this.N = 8192; this.M = 8191; this.s = [];
+    for (let i = 0; i < 4; i++) this.s.push({ nb: new Float32Array(this.N), bb: new Float32Array(this.N), w: 0, f: 196, ft: 196, v: 0, vt: 0, c: 0, ct: 0, slope: 3, beta: 0.127, y1: 0, lvl: 0, q: 1e9 });
+    this.pole = 0.75 - 0.2 * 22050 / sr; this.cnt = 0; this.report = null;
+    this.ka = 1 - Math.exp(-1 / (0.006 * sr)); this.kf = 1 - Math.exp(-1 / (0.012 * sr));
+  }
+  msg(d) {
+    if (d.t === 's') { const s = this.s[d.i]; if (d.f) s.ft = d.f; s.vt = d.v; s.ct = d.c; s.slope = 5 - 4 * d.p; s.beta = d.b; }
+    else if (d.t === 'pl') this.pluck(d.i, d.a);
+    else if (d.t === 'tune') { const s = this.s[d.i]; s.f = s.ft = d.f; }
+  }
+  pluck(i, a) {
+    const s = this.s[i], per = this.sr / s.f, L = Math.max(4, Math.floor(per * 0.45));
+    for (let k = 0; k < L; k++) { const x = 0.6 * a * Math.sin(Math.PI * k / L); s.bb[(s.w - Math.floor(per * 0.3) - k) & this.M] += x; s.nb[(s.w - k - 2) & this.M] += x; }
+    s.q = 0;
+  }
+  process(out, n) {
+    out.fill(0);
+    const M = this.M, p = this.pole, ka = this.ka, kf = this.kf;
+    for (let j = 0; j < 4; j++) {
+      const s = this.s[j];
+      if (s.ct === 0 && s.c < 1e-4 && s.q > this.sr * 0.1) {
+        s.f = s.ft; s.lvl = 0; s.v = s.vt;
+        if (s.q < 1e12) { s.nb.fill(0); s.bb.fill(0); s.y1 = 0; s.q = 1e12; }
+        continue;
+      }
+      let sum2 = 0;
+      s.f += (s.ft - s.f) * (1 - Math.pow(1 - kf, n));
+      const w = 2 * Math.PI * s.f / this.sr;
+      const fd = Math.atan2(p * Math.sin(w), 1 - p * Math.cos(w)) / w;
+      let base = this.sr / s.f - fd + 0.3; if (base < 4) base = 4;
+      const bl = Math.max(1.5, base * s.beta), nl = Math.max(1.5, base - bl);
+      const gFree = Math.exp(Math.log(0.001) / (s.f * (1.2 + 60 / s.f)));
+      for (let k = 0; k < n; k++) {
+        s.v += (s.vt - s.v) * ka; s.c += (s.ct - s.c) * ka;
+        let pos = s.w - nl, i0 = Math.floor(pos), fr = pos - i0;
+        const nOut = s.nb[i0 & M] * (1 - fr) + s.nb[(i0 + 1) & M] * fr;
+        pos = s.w - bl; i0 = Math.floor(pos); fr = pos - i0;
+        const bOut = s.bb[i0 & M] * (1 - fr) + s.bb[(i0 + 1) & M] * fr;
+        const g = 0.95 * s.c + gFree * (1 - s.c);
+        s.y1 = g * (1 - p) * bOut + p * s.y1;
+        const bridgeRefl = -s.y1, nutRefl = -nOut, dv = s.v - (bridgeRefl + nutRefl);
+        let t = Math.pow(Math.abs(dv * s.slope) + 0.75, -4); if (t < 0.01) t = 0.01; else if (t > 0.98) t = 0.98;
+        const nv = s.c * dv * t;
+        s.nb[s.w] = bridgeRefl + nv; s.bb[s.w] = nutRefl + nv; s.w = (s.w + 1) & M;
+        out[k] += bOut; sum2 += bOut * bOut;
+      }
+      s.lvl = Math.sqrt(sum2 / n);
+      if (s.lvl < 1e-5 && s.ct === 0) s.q += n; else s.q = 0;
+    }
+    this.cnt += n;
+    if (this.report && this.cnt > this.sr * 0.03) { this.cnt = 0; this.report(this.s.map(s => s.lvl)); }
+  }
+}
+
+{
+const INST = {
+  violin: { name: 'Violin', f: [196, 293.66, 440, 659.25], sc: 1 },
+  viola: { name: 'Viola', f: [130.81, 196, 293.66, 440], sc: 0.82 },
+  cello: { name: 'Cello', f: [65.41, 98, 146.83, 220], sc: 0.45 },
+  bass: { name: 'Bass', f: [41.2, 55, 73.42, 98], sc: 0.3 }
+};
+const NN = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const midi = f => 69 + 12 * Math.log2(f / 440);
+const nameOf = m => NN[((Math.round(m) % 12) + 12) % 12] + (Math.floor(Math.round(m) / 12) - 1);
+
+const DEF = { inst: 'violin', snap: 0, range: 17, names: 1, left: 0, press: 0.55, pos: 0.13, sens: 1, rev: 0.35, vol: 0.8 };
+let S = { ...DEF };
+try { Object.assign(S, JSON.parse(localStorage.getItem('bowstring') || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem('bowstring', JSON.stringify(S)); } catch (e) {} };
+
+const cv = document.getElementById('cv'), cx = cv.getContext('2d');
+const noteEl = document.getElementById('note');
+let W = 0, H = 0, DPR = 1, FB = {}, BZ = {}, land = false;
+const levels = [0, 0, 0, 0];
+
+// ---------- audio ----------
+let ac = null, eng = null, port = null, nodes = {};
+function send(d) { if (port) port.postMessage(d); else if (eng) eng.msg(d); }
+async function startAudio() {
+  if (ac) { ac.resume(); return; }
+  ac = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+  let src;
+  try {
+    const code = BowEngine.toString() + `
+class P extends AudioWorkletProcessor{constructor(){super();this.e=new BowEngine(sampleRate);this.port.onmessage=m=>this.e.msg(m.data);this.e.report=l=>this.port.postMessage(l)}
+process(i,o){const ch=o[0];this.e.process(ch[0],ch[0].length);for(let c=1;c<ch.length;c++)ch[c].set(ch[0]);return true}}
+registerProcessor('bowstring',P);`;
+    const url = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }));
+    await ac.audioWorklet.addModule(url);
+    src = new AudioWorkletNode(ac, 'bowstring', { numberOfInputs: 0, outputChannelCount: [1] });
+    port = src.port; port.onmessage = m => { for (let i = 0; i < 4; i++) levels[i] = m.data[i]; };
+  } catch (e) {
+    eng = new BowEngine(ac.sampleRate);
+    eng.report = l => { for (let i = 0; i < 4; i++) levels[i] = l[i]; };
+    src = ac.createScriptProcessor(512, 0, 1);
+    src.onaudioprocess = ev => eng.process(ev.outputBuffer.getChannelData(0), 512);
+  }
+  const hp = ac.createBiquadFilter(); hp.type = 'highpass';
+  const pk = [0, 1, 2].map(() => { const b = ac.createBiquadFilter(); b.type = 'peaking'; return b; });
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.5;
+  const dry = ac.createGain(), wet = ac.createGain(), conv = ac.createConvolver();
+  const master = ac.createGain(), comp = ac.createDynamicsCompressor();
+  comp.threshold.value = -10; comp.ratio.value = 6;
+  // generated room impulse
+  const len = ac.sampleRate * 2.2, ir = ac.createBuffer(2, len, ac.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2) * (i < 200 ? i / 200 : 1); }
+  conv.buffer = ir;
+  src.connect(hp); hp.connect(pk[0]); pk[0].connect(pk[1]); pk[1].connect(pk[2]); pk[2].connect(lp);
+  lp.connect(dry); lp.connect(conv); conv.connect(wet); dry.connect(master); wet.connect(master);
+  master.connect(comp); comp.connect(ac.destination);
+  nodes = { hp, pk, lp, dry, wet, master };
+  applyInst(); applyMix();
+  try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
+}
+function applyInst() {
+  const I = INST[S.inst];
+  for (let i = 0; i < 4; i++) send({ t: 'tune', i, f: I.f[i] });
+  if (!ac) return;
+  const sc = I.sc, n = nodes;
+  n.hp.frequency.value = I.f[0] * 0.6;
+  [[275 * sc, 5, 7], [470 * sc, 3.5, 4], [2600 * Math.sqrt(sc), 1.1, 5]].forEach(([f, q, g], i) => { n.pk[i].frequency.value = f; n.pk[i].Q.value = q; n.pk[i].gain.value = g; });
+  n.lp.frequency.value = 6500 * Math.pow(sc, 0.35);
+}
+function applyMix() {
+  if (!ac) return;
+  nodes.dry.gain.value = 1 - S.rev * 0.45; nodes.wet.gain.value = S.rev * 0.5;
+  nodes.master.gain.value = S.vol * 1.4;
+}
+
+// ---------- layout ----------
+// land: strings run left-right (neck and bow side by side)
+// upright: four strings run top-bottom for the left hand, a swipe board for the right hand
+function layout() {
+  DPR = Math.min(2.5, window.devicePixelRatio || 1);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  land = W > H * 1.1;
+  if (land) {
+    const fw = Math.round(W * 0.62);
+    FB = S.left ? { x: W - fw, y: 0, w: fw, h: H } : { x: 0, y: 0, w: fw, h: H };
+    BZ = S.left ? { x: 0, y: 0, w: W - fw, h: H } : { x: fw, y: 0, w: W - fw, h: H };
+  } else {
+    const fw = Math.round(W * 0.6);
+    FB = S.left ? { x: W - fw, y: 0, w: fw, h: H } : { x: 0, y: 0, w: fw, h: H };
+    BZ = S.left ? { x: 0, y: 0, w: W - fw, h: H } : { x: fw, y: 0, w: W - fw, h: H };
+  }
+}
+const NUT = 22;
+const inZ = (z, x, y) => x >= z.x && x < z.x + z.w && y >= z.y && y < z.y + z.h;
+const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+// which string (0 = lowest) a point is over
+function laneOf(z, x, y) {
+  if (land) return 3 - cl(Math.floor((y - z.y) / (z.h / 4)), 0, 3);
+  const c = cl(Math.floor((x - z.x) / (z.w / 4)), 0, 3);
+  return c;                              // low string on the left
+}
+// centre line of a string, across the string direction
+function laneC(z, s) {
+  if (land) return z.y + (3 - s + 0.5) * z.h / 4;
+  return z.x + (s + 0.5) * z.w / 4;
+}
+const span = () => (land ? FB.w : FB.h) - NUT - 14;
+// distance along the neck in semitones, 0 at the nut
+function uAt(x, y) {
+  let d;
+  if (!land) d = y - FB.y - NUT;
+  else d = S.left ? (FB.x + FB.w - NUT - x) : (x - FB.x - NUT);
+  return Math.max(0, d / span() * S.range);
+}
+// coordinate along the string for semitone u
+function aAt(u) {
+  const d = u / S.range * span();
+  if (!land) return FB.y + NUT + d;
+  return S.left ? FB.x + FB.w - NUT - d : FB.x + NUT + d;
+}
+const nutA = () => !land ? FB.y + NUT : (S.left ? FB.x + FB.w - NUT : FB.x + NUT);
+const farA = () => !land ? H : (S.left ? 0 : W);
+const fbEndA = () => !land ? FB.y + FB.h : (S.left ? FB.x : FB.x + FB.w);
+const pt = (a, c) => land ? [a, c] : [c, a];
+
+// ---------- touch ----------
+const P = new Map();
+let widthMin = 1e9, widthMax = 0, lastStr = 3;
+// where each string stays stopped after its finger lifts (semitones, 0 = open)
+const held = [0, 0, 0, 0];
+function pos(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+cv.addEventListener('pointerdown', e => {
+  e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+  const [x, y] = pos(e), t = performance.now();
+  const p = { x, y, x0: x, y0: y, lx: x, t0: t, sv: 0, moved: 0, wd: e.width || 0 };
+  if (inZ(FB, x, y)) { p.kind = 'f'; p.s = laneOf(FB, x, y); p.u0 = uAt(x, y); p.anc = Math.round(p.u0); }
+  else if (inZ(BZ, x, y)) { p.kind = 'b'; p.ly = y; p.trail = [[x, y]]; if (land) p.s = laneOf(BZ, x, y); }
+  else return;
+  if (p.s !== undefined) lastStr = p.s;
+  P.set(e.pointerId, p);
+});
+cv.addEventListener('pointermove', e => {
+  const p = P.get(e.pointerId); if (!p) return;
+  const [x, y] = pos(e);
+  p.moved = Math.max(p.moved, Math.hypot(x - p.x0, y - p.y0));
+  p.x = x; p.y = y; p.wd = e.width || 0;
+  if (p.wd > 1) { widthMin = Math.min(widthMin, p.wd); widthMax = Math.max(widthMax, p.wd); }
+  if (p.kind === 'f') {
+    const ns = laneOf(FB, cl(x, FB.x, FB.x + FB.w - 1), cl(y, FB.y, FB.y + FB.h - 1));
+    if (ns !== p.s) { p.s = ns; p.u0 = uAt(x, y); p.anc = Math.round(p.u0); }
+  } else if (land) {
+    // strings run sideways: move up/down to cross strings
+    p.s = laneOf(BZ, x, cl(y, BZ.y, BZ.y + BZ.h - 1));
+  }
+  if (p.trail) { p.trail.push([x, y]); if (p.trail.length > 14) p.trail.shift(); }
+  if (p.s !== undefined) lastStr = p.s;
+});
+function up(e) {
+  const p = P.get(e.pointerId); if (!p) return;
+  if (p.kind === 'f') { // the string keeps the note; a touch at the very top lets it ring open again
+    const sm = p.semi ?? semiOf(p);
+    held[p.s] = sm < 0.35 ? 0 : sm;
+  }
+  if (p.kind === 'b' &&performance.now() - p.t0 < 230 && p.moved < 12) {
+    P.delete(e.pointerId); step();
+    for (const i of (land ? [p.s] : bowTargets())) send({ t: 'pl', i, a: 1 });
+  }
+  P.delete(e.pointerId);
+}
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('contextmenu', e => e.preventDefault());
+
+function semiOf(p) {
+  const u = uAt(p.x, p.y);
+  if (!S.snap) return u;
+  if (Math.abs(u - p.u0) > 0.6) { p.anc = Math.round(u); p.u0 = u; }
+  return Math.max(0, p.anc + (u - p.u0));
+}
+
+// ---------- per-frame control ----------
+// strings the swipe board plays: every string a left finger is on, else the last string touched (open)
+function bowTargets() {
+  const t = [];
+  for (const p of P.values()) if (p.kind === 'f' && !t.includes(p.s)) t.push(p.s);
+  return t.length ? t.sort() : [lastStr];
+}
+let lastT = performance.now();
+const cur = [0, 0, 0, 0].map(() => ({ semi: 0, v: 0, c: 0, stop: null }));
+function step() {
+  const now = performance.now(), dt = Math.max(0.001, (now - lastT) / 1000); lastT = now;
+  const I = INST[S.inst];
+  for (let i = 0; i < 4; i++) { cur[i].semi = held[i]; cur[i].v = 0; cur[i].c = 0; cur[i].stop = null; cur[i].pr = S.press; }
+  for (const p of P.values()) if (p.kind === 'f') {
+    const sm = semiOf(p); p.semi = sm;
+    if (cur[p.s].stop === null || sm > cur[p.s].semi) { cur[p.s].semi = sm; cur[p.s].stop = p; }
+  }
+  const tg = bowTargets();
+  for (const p of P.values()) if (p.kind === 'b') {
+    let inst;
+    if (land) inst = (p.x - p.lx) / dt;
+    else { // swipe board: any direction works; the main direction of travel sets up-bow or down-bow
+      const dx = p.x - p.lx, dy = p.y - p.ly;
+      inst = (Math.abs(dx) > Math.abs(dy) ? dx : -dy) / dt;
+    }
+    p.lx = p.x; p.ly = p.y;
+    p.sv += (inst - p.sv) * Math.min(1, dt * 22);
+    const sp = p.sv / (land ? Math.max(BZ.w, 260) : 300);
+    const v = Math.max(-0.28, Math.min(0.28, sp * 0.075 * S.sens));
+    for (const i of (land ? [p.s] : tg)) {
+      const c = cur[i];
+      if (Math.abs(v) >= Math.abs(c.v)) c.v = v;
+      c.c = 1;
+      if (widthMax - widthMin > 3 && p.wd > 1) c.pr = Math.min(1, S.press * (0.7 + 0.6 * (p.wd - widthMin) / (widthMax - widthMin)));
+    }
+  }
+  for (let i = 0; i < 4; i++) {
+    const c = cur[i];
+    send({ t: 's', i, f: I.f[i] * Math.pow(2, c.semi / 12), v: c.v, c: c.c, p: c.pr, b: S.pos });
+  }
+  const m = midi(I.f[lastStr]) + cur[lastStr].semi, cents = Math.round((m - Math.round(m)) * 100);
+  const txt = nameOf(m) + (cents ? `<small>${cents > 0 ? '+' : '−'}${Math.abs(cents)}¢</small>` : '');
+  if (noteEl._t !== txt) { noteEl.innerHTML = txt; noteEl._t = txt; }
+}
+
+// ---------- drawing ----------
+const thick = [3.4, 2.6, 1.9, 1.3];
+function drawZoneBg(z, kind) {
+  let g;
+  if (kind === 'f') {
+    g = land ? cx.createLinearGradient(0, z.y, 0, z.y + z.h) : cx.createLinearGradient(z.x, 0, z.x + z.w, 0);
+    g.addColorStop(0, '#0b0806'); g.addColorStop(0.5, '#1c1410'); g.addColorStop(1, '#0b0806');
+  } else {
+    g = cx.createRadialGradient(z.x + z.w * 0.5, z.y + z.h * 0.45, 10, z.x + z.w * 0.5, z.y + z.h * 0.5, Math.max(z.w, z.h) * 0.8);
+    g.addColorStop(0, '#b5702d'); g.addColorStop(0.55, '#7d4317'); g.addColorStop(1, '#3a1d0a');
+  }
+  cx.fillStyle = g; cx.fillRect(z.x, z.y, z.w, z.h);
+  if (kind === 'b') { // spruce grain runs with the strings
+    cx.strokeStyle = 'rgba(40,18,4,.18)'; cx.lineWidth = 1;
+    const n = 26, A = land ? z.h : z.w;
+    for (let i = 0; i < n; i++) {
+      const c = (land ? z.y : z.x) + (i + 0.5) * A / n;
+      cx.beginPath();
+      if (land) { cx.moveTo(z.x, c); cx.bezierCurveTo(z.x + z.w * .3, c + 3, z.x + z.w * .7, c - 3, z.x + z.w, c + 1); }
+      else { cx.moveTo(c, z.y); cx.bezierCurveTo(c + 3, z.y + z.h * .3, c - 3, z.y + z.h * .7, c + 1, z.y + z.h); }
+      cx.stroke();
+    }
+  }
+}
+function drawString(i, a1, a2, c, lvl, t, act) {
+  const amp = Math.min(9, lvl * 55), len = a2 - a1;
+  cx.lineWidth = thick[i];
+  cx.strokeStyle = act ? '#f6d98a' : (i < 2 ? '#c9b27a' : '#d9dde0');
+  if (act) { cx.shadowColor = 'rgba(242,193,78,.7)'; cx.shadowBlur = 8; }
+  cx.beginPath();
+  if (amp < 0.15 || Math.abs(len) < 4) { cx.moveTo(...pt(a1, c)); cx.lineTo(...pt(a2, c)); }
+  else {
+    const ph = Math.sin(t * (40 + i * 13));
+    for (let k = 0; k <= 40; k++) { const u = k / 40; cx.lineTo(...pt(a1 + len * u, c + Math.sin(Math.PI * u) * amp * ph)); }
+  }
+  cx.stroke(); cx.shadowBlur = 0;
+}
+function line(a, c1, c2) { cx.beginPath(); cx.moveTo(...pt(a, c1)); cx.lineTo(...pt(a, c2)); cx.stroke(); }
+function dot(a, c) { cx.beginPath(); cx.arc(...pt(a, c), 4, 0, 7); cx.fill(); }
+function draw(t) {
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  cx.clearRect(0, 0, W, H);
+  drawZoneBg(FB, 'f'); drawZoneBg(BZ, 'b');
+  const I = INST[S.inst];
+  const c0 = land ? FB.y : FB.x, cW = land ? FB.h : FB.w;   // across-string extent of the neck
+  // nut
+  cx.fillStyle = '#e9dcc0';
+  if (land) cx.fillRect(S.left ? FB.x + FB.w - NUT + 4 : FB.x, FB.y, NUT - 4, FB.h);
+  else cx.fillRect(FB.x, FB.y, FB.w, NUT - 4);
+  // position lines
+  for (let k = 1; k <= S.range; k++) {
+    cx.strokeStyle = 'rgba(244,234,217,' + ([6, 8, 13, 18, 20].includes(k) ? .12 : .05) + ')';
+    cx.lineWidth = 1; line(aAt(k - 0.5), c0, c0 + cW);
+  }
+  cx.fillStyle = 'rgba(240,230,210,.28)';
+  [3, 5, 7, 9, 15, 17, 19, 21].filter(k => k <= S.range).forEach(k => dot(aAt(k), c0 + cW / 2));
+  [12, 24].filter(k => k <= S.range).forEach(k => { dot(aAt(k), c0 + cW / 4); dot(aAt(k), c0 + cW * 3 / 4); });
+  // note names
+  if (S.names) {
+    cx.font = '600 11px Inter,sans-serif';
+    const stepPx = span() / S.range;
+    for (let s = 0; s < 4; s++) {
+      const m0 = midi(I.f[s]), c = laneC(FB, s);
+      for (let k = 0; k <= S.range; k++) {
+        const nm = nameOf(m0 + k), nat = nm.length === 2;
+        if (!nat && stepPx < 26) continue;
+        cx.fillStyle = nat ? 'rgba(244,234,217,.5)' : 'rgba(244,234,217,.25)';
+        const lbl = k === 0 ? nm : nm.replace(/\d+/, '');
+        if (land) {
+          cx.textAlign = 'center'; cx.textBaseline = 'bottom';
+          cx.fillText(lbl, aAt(k) + (k === 0 ? (S.left ? -12 : 12) : 0), c - thick[s] - 6);
+        } else {
+          cx.textAlign = 'left'; cx.textBaseline = 'middle';
+          cx.fillText(lbl, c + thick[s] + 7, k === 0 ? FB.y + NUT + 10 : aAt(k));
+        }
+      }
+    }
+  }
+  // strings: muted part behind the finger, sounding part from the finger to the far end
+  for (let s = 0; s < 4; s++) {
+    const cu = cur[s], act = levels[s] > 0.01, lv = levels[s];
+    const stopA = cu.semi > 0 ? aAt(cu.semi) : nutA();
+    const c = laneC(FB, s);
+    {
+      cx.globalAlpha = .55; drawString(s, nutA(), stopA, c, 0, t, false); cx.globalAlpha = 1;
+      drawString(s, stopA, farA(), c, lv, t, act);
+    }
+    if (!cu.stop && cu.semi > 0) { // a saved stop with no finger on it
+      const [x, y] = pt(stopA, c);
+      cx.strokeStyle = 'rgba(242,193,78,.75)'; cx.lineWidth = 2;
+      cx.beginPath(); cx.arc(x, y, 8, 0, 7); cx.stroke();
+    }
+  }
+  if (!land) drawBoard(I);
+  // bow hint
+  cx.fillStyle = 'rgba(255,240,215,.42)'; cx.font = '600 12px Inter,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'bottom';
+  if (!P.size && land) cx.fillText('← rub to bow →  ·  tap to pluck', BZ.x + BZ.w / 2, BZ.y + BZ.h - 10);
+  // touches
+  for (const p of P.values()) {
+    if (p.kind === 'f') {
+      const [x, y] = pt(aAt(p.semi || 0), laneC(FB, p.s));
+      cx.fillStyle = 'rgba(242,193,78,.22)'; cx.beginPath(); cx.arc(x, y, 26, 0, 7); cx.fill();
+      cx.fillStyle = '#f2c14e'; cx.beginPath(); cx.arc(x, y, 9, 0, 7); cx.fill();
+    } else {
+      const sp = Math.min(1, Math.abs(p.sv) / 1500), a = `rgba(255,235,190,${.35 + sp * .5})`;
+      if (land) {
+        const y = laneC(BZ, p.s), g = cx.createLinearGradient(p.x - 60, 0, p.x + 60, 0);
+        g.addColorStop(0, 'rgba(255,235,190,0)'); g.addColorStop(.5, a); g.addColorStop(1, 'rgba(255,235,190,0)');
+        cx.fillStyle = g; cx.fillRect(p.x - 60, y - 7, 120, 14);
+      } else if (p.trail.length > 1) {
+        // fading rosin trail behind the swipe
+        cx.lineCap = 'round';
+        for (let k = 1; k < p.trail.length; k++) {
+          cx.strokeStyle = `rgba(255,235,190,${(k / p.trail.length) * (.25 + sp * .6)})`; cx.lineWidth = 4 + 10 * k / p.trail.length;
+          cx.beginPath(); cx.moveTo(...p.trail[k - 1]); cx.lineTo(...p.trail[k]); cx.stroke();
+        }
+        cx.lineCap = 'butt';
+      }
+      cx.strokeStyle = 'rgba(255,245,225,.8)'; cx.lineWidth = 2; cx.beginPath(); cx.arc(p.x, p.y, 22, 0, 7); cx.stroke();
+    }
+  }
+  // bridge between neck and bow area
+  cx.fillStyle = 'rgba(0,0,0,.35)';
+  const e = fbEndA();
+  if (land) cx.fillRect(e - 2, 0, 4, H); else cx.fillRect(S.left ? FB.x - 2 : FB.x + FB.w - 2, 0, 4, H);
+}
+function drawBoard(I) {
+  const tg = bowTargets(), mx = BZ.x + BZ.w / 2, my = BZ.y + BZ.h / 2;
+  // which strings the bow will play, shown on the neck as a soft column and on the board as names
+  for (const s of tg) {
+    cx.fillStyle = 'rgba(242,193,78,.06)';
+    cx.fillRect(FB.x + s * FB.w / 4, FB.y + NUT, FB.w / 4, FB.h - NUT);
+  }
+  const sounding = tg.some(s => levels[s] > 0.01);
+  cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  cx.fillStyle = sounding ? 'rgba(255,236,190,.95)' : 'rgba(255,240,215,.55)';
+  cx.font = '600 ' + Math.min(44, BZ.w / (tg.length > 1 ? 3.2 : 2.2)) + 'px Fraunces,Georgia,serif';
+  cx.fillText(tg.map(s => nameOf(midi(I.f[s])).replace(/\d+/, '')).join(' + '), mx, my - 14);
+  cx.font = '600 12px Inter,sans-serif'; cx.fillStyle = 'rgba(255,240,215,.5)';
+  cx.fillText(tg.length > 1 ? 'strings' : 'string', mx, my + 16);
+  if (!P.size) {
+    cx.fillStyle = 'rgba(255,240,215,.45)';
+    cx.fillText('Swipe here to bow', mx, BZ.y + 28);
+    cx.fillText('Tap to pluck', mx, BZ.y + BZ.h - 26);
+  }
+}
+function frame(ts) { step(); draw(ts / 1000); requestAnimationFrame(frame); }
+
+// ---------- UI ----------
+const instEl = document.getElementById('inst');
+instEl.innerHTML = Object.entries(INST).map(([k, v]) => `<button data-i="${k}">${v.name}</button>`).join('');
+function syncUI() {
+  instEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i === S.inst));
+  document.querySelectorAll('.seg').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(S[g.dataset.k]) === b.dataset.v)));
+  document.querySelectorAll('input[type=range]').forEach(r => { r.value = S[r.dataset.k]; r.nextElementSibling.textContent = Math.round((r.value - r.min) / (r.max - r.min) * 100) + '%'; });
+}
+instEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.inst = b.dataset.i; save(); syncUI(); applyInst(); });
+document.querySelectorAll('.seg').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; S[g.dataset.k] = +b.dataset.v; save(); syncUI(); layout();
+  for (let i = 0; i < 4; i++) held[i] = Math.min(held[i], S.range);
+}));
+document.querySelectorAll('input[type=range]').forEach(r => r.addEventListener('input', () => { S[r.dataset.k] = +r.value; save(); syncUI(); applyMix(); }));
+const sheet = document.getElementById('sheet');
+document.getElementById('gearBtn').onclick = () => sheet.classList.add('on');
+document.getElementById('doneBtn').onclick = () => sheet.classList.remove('on');
+sheet.addEventListener('click', e => { if (e.target === sheet) sheet.classList.remove('on'); });
+document.getElementById('goBtn').onclick = async () => {
+  document.getElementById('start').style.display = 'none';
+  try { await startAudio(); } catch (e) { noteEl.textContent = 'No audio'; }
+};
+cv.addEventListener('pointerdown', () => { if (ac && ac.state !== 'running') ac.resume(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ac) ac.resume(); });
+window.addEventListener('resize', layout);
+syncUI(); layout(); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

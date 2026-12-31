@@ -1,0 +1,108 @@
+/* Data App band, continuing the ink block under the product rows. */
+.mkts-l5a {
+  padding-bottom: var(--sec-y);
+
+  > .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 36px clamp(32px, 5vw, 72px);
+    padding-top: 30px;
+    border-top: 2px solid #fff;
+
+    > .intro {
+      display: grid;
+      align-content: start;
+      justify-items: start;
+      gap: 14px;
+
+      > .label { color: var(--gold); }
+
+      > h3 {
+        font-stretch: 75%;
+        font-weight: 700;
+        font-size: clamp(26px, 2.7vw, 38px);
+        line-height: 1.04;
+        text-wrap: balance;
+      }
+
+      > p {
+        max-width: 44ch;
+        font-size: 15.5px;
+        line-height: 1.45;
+        color: var(--mute-ink);
+      }
+
+      > .btn { margin-top: 8px; }
+    }
+
+    > .tiles {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-left: 1px solid var(--rule-ink);
+
+      > li {
+        display: grid;
+        border-right: 1px solid var(--rule-ink);
+      }
+
+      > li > a {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 4px 14px 14px;
+        transition: background-color .2s;
+
+        > .ico {
+          margin-top: auto;
+          padding-top: 14px;
+          box-sizing: content-box;
+          color: var(--mute-ink);
+          transition: color .2s, translate .25s var(--ease);
+        }
+        &:hover > .ico {
+          color: var(--gold);
+          translate: 3px -3px;
+        }
+
+        > b {
+          margin-bottom: 8px;
+          font-stretch: 62%;
+          font-weight: 800;
+          font-size: clamp(40px, 4.3vw, 64px);
+          line-height: .9;
+          color: var(--gold);
+        }
+
+        > span {
+          font-weight: 700;
+          font-size: 15.5px;
+          line-height: 1.2;
+          overflow-wrap: anywhere;
+        }
+
+        > small {
+          font-size: 13px;
+          line-height: 1.35;
+          color: var(--mute-ink);
+        }
+
+        &:hover { background: var(--ink-2); }
+        &:focus-visible { outline-offset: -4px; }
+      }
+    }
+  }
+
+  @media (max-width: 1000px) {
+    > .wrap { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    > .wrap > .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-ink);
+
+      > li { border-bottom: 1px solid var(--rule-ink); }
+      > li > a { padding-top: 14px; }
+    }
+  }
+}

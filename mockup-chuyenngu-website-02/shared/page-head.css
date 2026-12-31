@@ -1,0 +1,74 @@
+.page-head-m3x {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(128px, 15vw, 176px) 0 clamp(44px, 6vw, 76px);
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+  background: radial-gradient(110% 150% at 0% 0%, var(--navy-700) 0%, var(--navy-900) 46%, var(--navy-950) 100%);
+  color: var(--on-dark);
+
+  > .ribbons-w6j {
+    opacity: .92;
+
+    /* Màn hình hẹp: sóng nằm sau chữ nên làm mờ hẳn đi. */
+    @media (max-width: 720px) { opacity: .2; }
+  }
+
+  > .wrap {
+    position: relative;
+
+    > .crumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      font: 500 12px/1.2 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--on-dark-2);
+
+      > i { font-style: normal; opacity: .5; }
+      > a:hover { color: #fff; }
+      > span { color: var(--gold); }
+    }
+
+    /* Tiêu đề hai dòng: dòng trắng, rồi dòng vàng nằm trong <em>. */
+    > h1 > em {
+      display: block;
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    > .lead {
+      max-width: 58ch;
+      margin-top: 22px;
+      font-size: clamp(16px, 1.500vw, 18.500px);
+      color: var(--on-dark-2);
+    }
+
+    > .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 0;
+      margin-top: clamp(28px, 4vw, 44px);
+
+      > li {
+        display: grid;
+        gap: 4px;
+        padding-right: clamp(20px, 3vw, 40px);
+        margin-right: clamp(20px, 3vw, 40px);
+        border-right: 1px solid var(--line-dark);
+
+        &:last-child { border-right: 0; margin-right: 0; }
+
+        > b {
+          font: 800 clamp(30px, 4vw, 48px)/1 var(--display);
+          letter-spacing: -.03em;
+          color: #fff;
+        }
+
+        > span { max-width: 22ch; font-size: 13.500px; line-height: 1.4; color: var(--on-dark-2); }
+      }
+    }
+  }
+}
